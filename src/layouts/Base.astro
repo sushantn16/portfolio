@@ -11,6 +11,14 @@ interface Props {
   article?: { published: Date; modified: Date; headline: string };
   /** Set on the home page: marks it as the profile page for the Person, which Google uses for name searches. */
   profilePage?: boolean;
+  /** Open Graph type for pages that aren't posts. Only the home page is about the person. */
+  ogType?: 'profile' | 'website';
+  /** Extra JSON-LD nodes for this page, added to the shared graph. */
+  graph?: Record<string, unknown>[];
+  /** Root-relative share image for this page, 1200×630, and its alt text. Defaults to the site image. */
+  image?: { src: string; alt: string };
+  /** Geist Mono weights this page uses besides 400 (which every page preloads). */
+  monoWeights?: number[];
 }
 
 const {
@@ -19,11 +27,17 @@ const {
   noindex = false,
   article,
   profilePage = false,
+  ogType = 'profile',
+  graph: pageGraph = [],
+  image,
+  monoWeights = [],
 } = Astro.props;
 
 const site = Astro.site ?? new URL(profile.url);
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL('/og.png', site);
+const pageImage = image ? new URL(image.src, site) : ogImage;
+const pageImageAlt = image?.alt ?? `${profile.name}, ${profile.role} in ${profile.location}`;
 const personId = new URL('/#person', site).href;
 const asOf = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date());
 
@@ -78,11 +92,13 @@ if (article) {
     dateModified: article.modified.toISOString(),
     url: canonical.href,
     mainEntityOfPage: canonical.href,
-    image: ogImage.href,
+    image: pageImage.href,
     inLanguage: 'en',
     author: { '@id': personId },
   });
 }
+
+graph.push(...pageGraph);
 
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
@@ -120,20 +136,21 @@ const sourceNote = `<!--
     <link rel="alternate" type="application/rss+xml" title={`${profile.name}: writing`} href="/rss.xml" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <!-- The hero name and body copy are above the fold; the mono face can wait. -->
+    <!-- Every face is above the fold: the serif headings, the body copy, and mono in the top bar and
+         date lines. Preloading mono's 400 takes it off the HTML -> font request chain. -->
     <Font cssVariable="--font-instrument" preload />
     <Font cssVariable="--font-geist" preload />
-    <Font cssVariable="--font-geist-mono" />
-    <meta property="og:type" content={article ? 'article' : 'profile'} />
+    <Font cssVariable="--font-geist-mono" preload={[400, ...monoWeights].map((weight) => ({ weight }))} />
+    <meta property="og:type" content={article ? 'article' : ogType} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={pageImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, ${profile.role} in ${profile.location}`} />
+    <meta property="og:image:alt" content={pageImageAlt} />
     {
       article ? (
         <>
@@ -141,12 +158,12 @@ const sourceNote = `<!--
           <meta property="article:modified_time" content={article.modified.toISOString()} />
           <meta property="article:author" content={profile.url} />
         </>
-      ) : (
+      ) : ogType === 'profile' ? (
         <>
           <meta property="profile:first_name" content="Sushant" />
           <meta property="profile:last_name" content="Nandwani" />
         </>
-      )
+      ) : null
     }
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={jsonLd} />

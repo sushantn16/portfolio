@@ -1,8 +1,12 @@
 ---
 title: A portfolio with no JavaScript that loads in under a second
-description: What I measured while rebuilding this site, what broke, and how I fixed it.
+description: 'How I rebuilt this site with no client-side JavaScript: an inlined stylesheet, fonts that don''t shift the text, and an 808 ms LCP on a slow phone.'
 date: 2026-10-19
 draft: false
+related:
+  - astro-islands-fail-quietly
+  - would-you-drive-over-your-code
+  - eslint-prettier-to-biome
 ---
 
 I rebuilt this site with one rule: it ships no JavaScript to your browser. Everything you see, including the motion, is HTML and CSS. It's built with Astro and Tailwind, and I built it with Claude Code in an afternoon. Most of what I learned came from measuring, not from writing code.

@@ -4,6 +4,10 @@ description: A click that did nothing, a dev server that served the wrong app, a
 date: 2026-09-24
 updated: 2026-10-26
 draft: false
+related:
+  - building-a-commercial-portal
+  - a-portfolio-with-no-javascript
+  - would-you-drive-over-your-code
 ---
 
 Most of my work at Kleinanzeigen is in Astro apps with React islands. The page is server-rendered HTML, and React attaches to a few interactive parts after load. It's a good model. It also opens a gap between what you see and what works, and the hardest bugs I hit this autumn lived in that gap. None of them threw an error at the point where things went wrong.

@@ -34,7 +34,10 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: 'Geist Mono',
       cssVariable: '--font-geist-mono',
-      weights: ['100 900'],
+      // Static files, not the variable font: 400 is 9.9 KB against 23.1 KB for the 100-900 range,
+      // and it's the only weight above the fold. 500 (table headers) and 600 (bold code) load only
+      // on the posts that use them.
+      weights: [400, 500, 600],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['ui-monospace', 'monospace'],

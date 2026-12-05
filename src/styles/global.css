@@ -409,3 +409,11 @@
     color: var(--shiki-dark);
   }
 }
+
+/* github-light's keyword red (#D73A49) is 4.27:1 on the paper background, under the 4.5:1 minimum.
+   Primer's current red is 5.0:1. Light mode only: the dark theme's red is fine. */
+@media not (prefers-color-scheme: dark) {
+  .astro-code span[style*='--shiki-light:#D73A49'] {
+    color: #cf222e;
+  }
+}
