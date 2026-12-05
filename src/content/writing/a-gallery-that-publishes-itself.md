@@ -62,13 +62,13 @@ A small Node script watches a local folder called `originals/`. When a new image
 
 3. **Deploy.** It rebuilds the site and deploys it. The build reads `manifest.json`, makes AVIF and WebP copies at the sizes screens actually need, and writes the whole grid into the page's HTML, with each photo's width and height.
 
-Because the grid is in the HTML, the first photo starts loading before any script runs. Because every photo's size is known, the page doesn't move as photos arrive. A phone gets a file of at most 800 px instead of the 1600 px original, and every image comes from iamsushant.dev itself. R2 is only read by the build.
+Because the grid is in the HTML, the first photo starts loading as soon as the page arrives. Because every photo's size is known, the page doesn't move as photos arrive. A phone gets a file of at most 800 px instead of the 1600 px original, and every image comes from iamsushant.dev itself. R2 is only read by the build.
 
 On a phone, the first screen loads four photos: 258 KB of images in total.
 
 ## Without JavaScript, and for screen readers
 
-Each photo is a plain link to its full-size image, so the gallery works with JavaScript turned off. The script only adds the lightbox on top.
+There's no JavaScript on the page at all. Each photo links to its own panel, which CSS shows with `:target`. So every photo has an address you can share, like `/photos/#photo-12`, the Back button steps through the photos you've opened, and closing a photo takes you back to where you were in the grid.
 
 Every photo also has a written description as its alt text, so a screen reader, or an image search, knows what's in it, not just which camera took it.
 
