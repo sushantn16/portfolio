@@ -5,7 +5,7 @@ date: 2027-01-06
 draft: true
 ---
 
-In a lot of small companies, one person is the glue between the tools. A customer calls, so they look the customer up in one tool, write the invoice in another and add a row to the spreadsheet the boss reads. None of it is hard. It's just slow, and easy to get slightly wrong.
+In a lot of small companies, one person is the glue between the tools. A customer calls, so they look the customer up in one tool, write the invoice in another and add a row to the team spreadsheet. None of it is hard. It's just slow, and easy to get slightly wrong.
 
 <figure class="diagram">
 <svg viewBox="0 0 440 566" role="img" aria-labelledby="d4-title d4-desc">
@@ -54,7 +54,13 @@ In a lot of small companies, one person is the glue between the tools. A custome
 
 ## Where I learned this
 
-At work, setting up a test used to mean clicking through an internal admin tool: create a user, create an ad, set up the account. So I built a small set of actions the AI can use directly. There are 38 of them, and each does one thing, like "create a test user". Now the setup is one sentence, and nobody clicks through the admin screens to prepare a test anymore.
+At work, before we try a new feature, we need fake users, ads and accounts to try it on. Setting those up used to mean clicking through an internal admin tool. So I built a small set of actions the AI can use directly. There are 38 of them, and each does one thing, like "create a test user". Now the setup is one sentence, and nobody clicks through the admin screens to prepare a test anymore.
+
+## Check the result, even when it says "done"
+
+When I tested every one of those 38 actions properly, at least 17 were broken. The worst ones didn't fail loudly. They reported success when the job hadn't actually happened: the account was created, but its subscription was never booked. Now an action that only half-worked says so.
+
+The other fix was to make the AI ask instead of guess. Some actions need to know which existing user an ad belongs to. Without that information, the AI could fill in a made-up email address. Now it's a required question, and the AI asks. For a business, that's the difference between invoicing the wrong Müller and asking "which Müller?"
 
 ## Small actions, not a free hand
 
@@ -68,6 +74,6 @@ That's what makes it safe enough to use for real. The AI can't do anything you d
 
 ## Where to start
 
-Look for the task where someone copies the same information into two or three places every day. Write down the steps. If each step sounds like "find this, create that, add a row", it's a good first automation.
+Look for the task where someone copies the same information into two or three places every day. Write down the steps. If each step sounds like "find this, create that, add a row", it's a good first automation. It's the same split as in [Rules sort, AI drafts, you decide](/writing/rules-sort-ai-drafts-you-decide/): the AI does the steps, and a person decides.
 
 Who is the copy-paste in your team?

@@ -60,13 +60,19 @@ Out of the box, an AI assistant starts every conversation from zero. So every co
 
 I keep a notebook that the AI reads and writes. It's a folder of plain notes in a notes app called Obsidian. There's one note per project, plus notes for decisions, for problems and for what happened in each conversation.
 
-When a conversation starts, the AI is given the right project note and a summary of the last one. When it ends, it writes down what changed. If nothing was written, it asks before it lets the conversation finish. When I last counted, the notebook had over 500 notes.
+When a conversation starts, the AI is given the right project note and a summary of the last one. When it ends, it writes down what changed. If nothing was written, it asks before it lets the conversation finish. It now holds nearly 800 notes.
 
 The result is that I almost never explain the same thing twice. The AI starts each conversation knowing what we decided, why, and what broke last time. ([How I work](/writing/how-i-work-with-ai/) has the technical details.)
 
+The notes also record what isn't a problem. One says, in short: email addresses with an apostrophe look invalid, but the system accepts them, so don't add a check. That one line saves the next person, or the next AI, from "fixing" something that works.
+
 ## Keeping it true is the hard part
 
-Writing notes is easy. Keeping them correct isn't. When I checked my own notebook, every number that had drifted had been copied from another note that was itself correct. So I keep a few rules, and the AI follows them too:
+Writing notes is easy. Keeping them correct isn't. When I checked my own notebook, every number that had drifted had been copied from another note that was itself correct.
+
+And statuses go stale. When I collected material for my year-end review, my notes still called 26 pieces of work "open". I checked each one where it actually lives: 24 had been finished long ago. The work was done. The notes just never heard about it.
+
+So I keep a few rules, and the AI follows them too:
 
 - **One main page per project.** Day-to-day notes stay short. People reread the main page, not forty diary entries.
 - **Every status has a date.** "Checked on 3 December" tells you how much to trust it.
@@ -83,6 +89,6 @@ You don't need my setup. Most AI tools can now work from a set of documents you 
 
 Give the AI those pages at the start. At the end, ask it: "What should we add to the notes?" Then add it.
 
-Notes written for the AI work just as well for a new colleague, since both need the same context.
+Notes written for the AI work just as well for a new colleague, since both need the same context. It's also my partial answer to [the handoff problem](/writing/the-work-got-faster-the-handoffs-didnt/): context that's written down can move to the next person.
 
 What does your team explain again every week?
