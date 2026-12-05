@@ -1,0 +1,42 @@
+---
+// A living reference page, not a post: it has no publish date, only the date it was last updated.
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import TopBar from '../components/TopBar.astro';
+import ExternalLinksInNewTab from '../components/ExternalLinksInNewTab.astro';
+import { Content, frontmatter } from '../data/ai-setup.md';
+import { profile } from '../data/profile';
+import { postDate } from '../lib/writing';
+
+const updated = new Date(frontmatter.updated);
+const description = 'The tools, notes and habits behind how I work with AI. Kept up to date.';
+---
+
+<Base title={`My AI setup · ${profile.name}`} description={description}>
+  <TopBar />
+  <div class="mx-auto max-w-[70rem] px-[clamp(1.25rem,5vw,3.5rem)]">
+    <main id="main" class="mx-auto max-w-[42rem] pt-[clamp(3rem,9vw,6rem)] pb-24">
+      <article>
+        <header>
+          <p class="font-mono text-[0.78rem] text-ink-3">
+            Updated <time datetime={updated.toISOString().slice(0, 10)}>{postDate.format(updated)}</time>
+          </p>
+          <h1 class="mt-4 font-serif text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.98] tracking-[-0.025em] text-balance">
+            My AI setup
+          </h1>
+          <p class="mt-6 text-[clamp(1.15rem,2vw,1.35rem)] leading-normal text-pretty text-ink-2">{description}</p>
+        </header>
+
+        <div class="prose mt-12 border-t border-rule pt-10">
+          <ExternalLinksInNewTab><Content /></ExternalLinksInNewTab>
+        </div>
+      </article>
+
+      <p class="mt-16 text-ink-2 print:hidden">
+        Questions about any of it? <a class="link text-ink" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+    </main>
+
+    <Footer />
+  </div>
+</Base>
