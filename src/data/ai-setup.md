@@ -2,93 +2,98 @@
 updated: 2026-12-05
 ---
 
-This is the setup I use day to day. It changes often, which is why this page has a date. [How I work with AI](/writing/how-i-work-with-ai/) tells the story behind it. This page is the reference.
+Most people use AI to write code. I use it across the whole loop: understanding the problem, building the change, reviewing it, and checking what actually happened for real users. Each step has its own sources, and all of them feed the same notes.
 
 <figure class="diagram">
-<svg viewBox="0 0 440 462" role="img" aria-labelledby="d7-title d7-desc">
-<title id="d7-title">My AI setup</title>
-<desc id="d7-desc">An Obsidian vault holds the memory: projects, decisions, problems and sessions. Claude Code reads it at the start of a session and writes to it at the end, and does the work on a branch. It uses tools: the browser, Figma, tests, Slack, Jira and a test-data server. The work becomes a pull request, which gets an AI review, and then I decide what ships.</desc>
+<svg viewBox="0 0 440 420" role="img" aria-labelledby="d7-title d7-desc">
+<title id="d7-title">How I work with AI: a loop of four steps</title>
+<desc id="d7-desc">A loop of four steps around a shared memory. One, understand: Figma designs, Jira tickets and Slack threads. Two, build: Claude Code on a branch, with Playwright tests. Three, review: an AI review, a pull request template, and I decide. Four, measure: TrackJS errors, RequestMetrics real-user speed, Databricks data and Grafana metrics. Then back to understand. Every step reads and writes the same notes.</desc>
 <defs><marker id="d7-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs>
-<text class="d-tag" x="20" y="20">MEMORY</text>
-<rect class="d-box d-strong" x="20" y="32" width="400" height="60" rx="6"/>
-<text class="d-t" x="40" y="58">Obsidian vault</text>
-<text class="d-t2" x="40" y="80">Projects, decisions, problems, sessions</text>
-<path class="d-line" d="M200 134V96" marker-end="url(#d7-h)"/>
-<path class="d-line" d="M240 94V132" marker-end="url(#d7-h)"/>
-<text class="d-tag" x="192" y="118" text-anchor="end">reads</text>
-<text class="d-tag" x="248" y="118">writes</text>
-<rect class="d-box d-soft" x="20" y="136" width="400" height="60" rx="6"/>
-<text class="d-t" x="40" y="162">Claude Code</text>
-<text class="d-t2" x="40" y="184">Does the work, on a branch</text>
-<path class="d-line" d="M220 198V234" marker-start="url(#d7-h)" marker-end="url(#d7-h)"/>
-<text class="d-tag" x="232" y="220">uses</text>
-<rect class="d-box" x="20" y="236" width="400" height="126" rx="6"/>
-<text class="d-tag" x="36" y="256">HANDS: TOOLS IT CAN USE</text>
-<rect class="d-box d-muted" x="32" y="268" width="116" height="36" rx="4"/>
-<rect class="d-box d-muted" x="162" y="268" width="116" height="36" rx="4"/>
-<rect class="d-box d-muted" x="292" y="268" width="116" height="36" rx="4"/>
-<rect class="d-box d-muted" x="32" y="314" width="116" height="36" rx="4"/>
-<rect class="d-box d-muted" x="162" y="314" width="116" height="36" rx="4"/>
-<rect class="d-box d-muted" x="292" y="314" width="116" height="36" rx="4"/>
-<text class="d-t2" x="90" y="286" text-anchor="middle" dominant-baseline="central">Browser</text>
-<text class="d-t2" x="220" y="286" text-anchor="middle" dominant-baseline="central">Figma</text>
-<text class="d-t2" x="350" y="286" text-anchor="middle" dominant-baseline="central">Tests</text>
-<text class="d-t2" x="90" y="332" text-anchor="middle" dominant-baseline="central">Slack</text>
-<text class="d-t2" x="220" y="332" text-anchor="middle" dominant-baseline="central">Jira</text>
-<text class="d-t2" x="350" y="332" text-anchor="middle" dominant-baseline="central">Test data</text>
-<path class="d-line" d="M220 362V378H80V394" marker-end="url(#d7-h)"/>
-<rect class="d-box" x="20" y="396" width="120" height="52" rx="6"/>
-<rect class="d-box d-soft" x="160" y="396" width="120" height="52" rx="6"/>
-<rect class="d-box d-strong d-thick" x="300" y="396" width="120" height="52" rx="6"/>
-<text class="d-t2" x="80" y="422" text-anchor="middle" dominant-baseline="central">Pull request</text>
-<text class="d-t2" x="220" y="422" text-anchor="middle" dominant-baseline="central">AI review</text>
-<text class="d-t2" x="360" y="422" text-anchor="middle" dominant-baseline="central">I decide</text>
-<path class="d-line" d="M140 422H158" marker-end="url(#d7-h)"/>
-<path class="d-line" d="M280 422H298" marker-end="url(#d7-h)"/>
+<text class="d-tag" x="20" y="20">THE LOOP</text>
+<rect class="d-box d-strong" x="20" y="40" width="170" height="150" rx="6"/>
+<text class="d-tag" x="34" y="64">1 · UNDERSTAND</text>
+<text class="d-t2" x="34" y="92">Figma designs</text>
+<text class="d-t2" x="34" y="114">Jira tickets</text>
+<text class="d-t2" x="34" y="136">Slack threads</text>
+<rect class="d-box d-strong" x="250" y="40" width="170" height="150" rx="6"/>
+<text class="d-tag" x="264" y="64">2 · BUILD</text>
+<text class="d-t2" x="264" y="92">Claude Code</text>
+<text class="d-t2" x="264" y="114">on a branch</text>
+<text class="d-t2" x="264" y="136">Playwright tests</text>
+<rect class="d-box d-strong" x="250" y="250" width="170" height="150" rx="6"/>
+<text class="d-tag" x="264" y="274">3 · REVIEW</text>
+<text class="d-t2" x="264" y="302">AI review</text>
+<text class="d-t2" x="264" y="324">PR template</text>
+<text class="d-t2" x="264" y="346">I decide</text>
+<rect class="d-box d-soft" x="20" y="250" width="170" height="150" rx="6"/>
+<text class="d-tag" x="34" y="274">4 · MEASURE</text>
+<text class="d-t2" x="34" y="302">TrackJS errors</text>
+<text class="d-t2" x="34" y="324">RequestMetrics speed</text>
+<text class="d-t2" x="34" y="346">Databricks data</text>
+<text class="d-t2" x="34" y="368">Grafana metrics</text>
+<path class="d-line" d="M192 115H246" marker-end="url(#d7-h)"/>
+<path class="d-line" d="M335 192V246" marker-end="url(#d7-h)"/>
+<path class="d-line" d="M248 325H194" marker-end="url(#d7-h)"/>
+<path class="d-line" d="M105 248V194" marker-end="url(#d7-h)"/>
+<circle class="d-box d-muted" cx="220" cy="220" r="38"/>
+<text class="d-t2" x="220" y="214" text-anchor="middle" dominant-baseline="central">Notes</text>
+<text class="d-tag" x="220" y="233" text-anchor="middle" dominant-baseline="central">MEMORY</text>
 </svg>
-<figcaption>Memory, hands and a review loop. The AI drafts, checks and remembers. I decide what ships.</figcaption>
+<figcaption>Four steps, one loop. Every step reads and writes the same notes.</figcaption>
 </figure>
 
-## Memory: a vault the AI reads and writes
+## 1. Understand
+
+- **From design to code.** Claude Code reads the Figma file directly. In a design feedback round, it reads the designer's comments and fixes each one in the same pull request.
+- **The same context I have.** It reads the Jira ticket and the Slack thread behind a change, so it starts where I start.
+
+## 2. Build
+
+- **On a branch, never on `main`.** Everything goes through a pull request.
+- **In a real browser.** Playwright drives a logged-in test account, so the AI sees what a user sees, not just the code.
+- **Tests with the change.** New behaviour comes with tests that fail without it.
+
+## 3. Review
+
+- **An AI review on every pull request,** in GitHub Actions, before a person opens it. It reads the repo's own rules and only comments on what changed since the last push. It's a shared action that other teams are adopting.
+- **A pull request template** that asks for the what and why, the existing pattern followed, dependencies, and how it was tested.
+- **I decide.** The review drafts the comments. A person approves what ships.
+
+## 4. Measure: what happened for real users
+
+This is the step I find most useful, because it's where the AI tells me something I didn't already know.
+
+- **Errors, with TrackJS.** Once a week, the AI pulls the error log, separates our errors from noise like bot traffic, and checks whether anything new came from our code. After a release, it checks the errors for that version.
+- **Real-user speed, with RequestMetrics.** It pulls Core Web Vitals from real visits for every page and ranks the slow ones. Then it opens the worst one in a browser and traces it. One layout shift on a busy page came down to a single CSS class.
+- **Data, with Databricks.** Read-only SQL against the data warehouse, to answer product questions before and after a change: how many people a change reaches, and what a rollout did. One of those analyses became a business proposal.
+- **Servers, with Grafana.** Logs and metrics, whenever a change could touch the backend.
+- **One change, measured from every side.** When we switched on HTTP/3 and Brotli at our CDN, four agents measured it in parallel: server traffic in Grafana, real-user speed in RequestMetrics, browser errors in TrackJS, and a check from outside.
+
+## Memory: the notes in the middle
 
 - **Obsidian, as plain Markdown files.** One note per project, plus notes for decisions, problems and sessions. Nearly 800 notes so far.
-- **Hooks at the start and end of every session.** At the start, Claude Code gets the right project note and a summary of the last session. At the end, a check makes sure something was written down.
-- **A few rules that keep it true.** The project note is the main record. Every status carries a "last verified" date. Facts are linked, not copied.
+- **Read at the start, written at the end.** Every session starts with the right project note and a summary of the last session, and ends with something written down.
+- **Kept true.** The project note is the main record. Every status carries a "last verified" date. Facts are linked, not copied.
 
-## Hands: tools the AI can use
+[How I work with AI](/writing/how-i-work-with-ai/) has the story behind this.
 
-Claude Code is most useful when it can see what I see. It gets tools through MCP servers, a standard way to plug tools into an AI assistant:
+## Staying on top of things
 
-- **Chrome DevTools:** performance traces, Lighthouse audits and screenshots.
-- **Playwright and Storybook:** end-to-end tests and components.
-- **Figma:** reading designs directly.
-- **Slack and Jira:** threads and tickets, for context.
-- **Web search:** for anything newer than the model.
-- **Test data:** an MCP server I built, with 38 tools that create test users, ads and accounts in one sentence.
-
-## Small automations
-
-Jobs I start with one command, some of them on a schedule:
+Small jobs I start with one command, some of them on a schedule:
 
 - **A weekday Slack digest** of the channels I follow.
 - **A morning standup report** that matches my GitHub activity to Jira tickets.
 - **A feedback digest** that collects what users post in our feedback channel.
 
-## Review: a check on every pull request
-
-- **An AI review on every pull request,** in GitHub Actions, before a person opens it. It reads the repo's own rules and only comments on what changed since the last push.
-- **It's a shared action** that other teams are adopting.
-- **An open-source version:** [pr-review-agent](https://github.com/sushantn16/pr-review-agent), which works with any OpenAI-compatible model.
-- **A pull request template** that asks for the what and why, the existing pattern followed, dependencies, and how it was tested.
-
-## Side projects
+## Built in the open
 
 - **[job-scout](https://github.com/sushantn16/job-scout):** rules sort job postings, Claude scores them and drafts, and I decide. The pattern is in [Rules sort, AI drafts, you decide](/writing/rules-sort-ai-drafts-you-decide/).
+- **[pr-review-agent](https://github.com/sushantn16/pr-review-agent):** the review step as an open-source GitHub Action, for any OpenAI-compatible model.
 
 ## Rules I keep
 
 - **Measure before trusting it.** That goes for my code, the AI's code and my own notes.
-- **The AI never pushes to `main`.** Everything goes through a branch and a pull request.
+- **Check in production, not only in tests.** Real users are the final test.
 - **Text from outside is untrusted input.** Anything the AI reads can try to steer it.
 - **I make the decisions.** The tools draft, check and remember. I decide what ships.
 
