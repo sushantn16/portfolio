@@ -1,6 +1,7 @@
 // Every indexable page. Small enough to write by hand instead of adding an integration.
 import type { APIRoute } from 'astro';
 import { getPosts, lastModified } from '../lib/writing';
+import { frontmatter as aiSetup } from '../data/ai-setup.md';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!;
@@ -14,6 +15,8 @@ export const GET: APIRoute = async ({ site }) => {
   const pages: { loc: string; lastmod?: string }[] = [
     { loc: new URL('/', base).href },
     { loc: new URL('/writing/', base).href, lastmod: newest && day(newest) },
+    // A living page: its lastmod is the `updated` date written in its own frontmatter.
+    { loc: new URL('/ai-setup/', base).href, lastmod: day(new Date(aiSetup.updated)) },
     // Served by the separate Stilllight Worker on the same domain.
     { loc: new URL('/photos/', base).href },
     ...posts.map((p) => ({ loc: new URL(`/writing/${p.id}/`, base).href, lastmod: day(lastModified(p)) })),
