@@ -60,8 +60,7 @@ npm run build     # astro check, then a static build into dist/
 npm run preview
 ```
 
-The social preview card is `public/og.png`. Its source is the `/og` page: to regenerate it, open
-that page at a 1200×630 viewport and save a screenshot over the file.
+The social preview card is `public/og.png`, a static 1200×630 image. To change it, replace the file.
 
 ## Deploying
 

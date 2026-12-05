@@ -9,6 +9,8 @@ interface Props {
   noindex?: boolean;
   /** Set for blog posts: switches Open Graph to `article` and adds BlogPosting data. */
   article?: { published: Date; modified: Date; headline: string };
+  /** Set on the home page: marks it as the profile page for the Person, which Google uses for name searches. */
+  profilePage?: boolean;
 }
 
 const {
@@ -16,6 +18,7 @@ const {
   description = profile.seoDescription,
   noindex = false,
   article,
+  profilePage = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL(profile.url);
@@ -24,7 +27,7 @@ const ogImage = new URL('/og.png', site);
 const personId = new URL('/#person', site).href;
 const asOf = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date());
 
-// One graph for search engines: who the site is about, the site itself, and the post if this is one.
+// One graph for search engines: who the site is about, the site itself, and the profile page or post if this is one.
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'Person',
@@ -53,6 +56,18 @@ const graph: Record<string, unknown>[] = [
     publisher: { '@id': personId },
   },
 ];
+
+if (profilePage) {
+  graph.push({
+    '@type': 'ProfilePage',
+    '@id': new URL('/#profilepage', site).href,
+    url: canonical.href,
+    name: title,
+    inLanguage: 'en',
+    isPartOf: { '@id': new URL('/#website', site).href },
+    mainEntity: { '@id': personId },
+  });
+}
 
 if (article) {
   graph.push({
