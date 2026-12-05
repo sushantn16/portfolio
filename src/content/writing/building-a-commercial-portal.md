@@ -3,6 +3,10 @@ title: Building a commercial portal for Kleinanzeigen
 description: 'What mattered when I replaced a 15-year-old micro-frontend setup with one Astro and React portal, and where Claude Code actually helped along the way.'
 date: 2026-04-01
 linkedin: https://www.linkedin.com/posts/sushantnandwani_building-a-commercial-portal-for-kleinanzeigen-activity-7445125717576572929-FddL
+related:
+  - astro-islands-fail-quietly
+  - eslint-prettier-to-biome
+  - how-i-work-with-ai
 ---
 
 For the past 6 months I've been building a unified portal for commercial sellers on Kleinanzeigen, replacing a 15-year-old micro-frontend setup where each feature had its own deploy pipeline and zero shared infrastructure.

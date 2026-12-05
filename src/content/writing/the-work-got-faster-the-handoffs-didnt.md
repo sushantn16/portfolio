@@ -5,6 +5,10 @@ date: 2026-10-28
 updated: 2026-12-05
 linkedin: https://www.linkedin.com/posts/sushantnandwani_with-ai-the-work-got-faster-the-handoffs-share-7521300805040132096-zcqc/
 draft: false
+related:
+  - ai-code-review-on-every-pull-request
+  - building-job-scout
+  - building-a-commercial-portal
 ---
 
 Everyone around me uses AI to go faster now. I do too. When I work alone, the difference is big: things that took days now take hours, and I can carry a feature from the database to the button without waiting on anyone.

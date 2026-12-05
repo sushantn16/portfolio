@@ -6,13 +6,13 @@ import Footer from '../../components/Footer.astro';
 import TopBar from '../../components/TopBar.astro';
 import ExternalLinksInNewTab from '../../components/ExternalLinksInNewTab.astro';
 import { profile } from '../../data/profile';
-import { getPosts, lastModified, postDate, readingTime, transitionName, type Post } from '../../lib/writing';
+import { getPosts, lastModified, postDate, readingTime, relatedPosts, transitionName, type Post } from '../../lib/writing';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map((post, i) => ({
     params: { id: post.id },
-    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    props: { post, newer: posts[i - 1], older: posts[i + 1], related: relatedPosts(post, posts) },
   }));
 }
 
@@ -20,9 +20,10 @@ interface Props {
   post: Post;
   newer?: Post;
   older?: Post;
+  related: Post[];
 }
 
-const { post, newer, older } = Astro.props;
+const { post, newer, older, related } = Astro.props;
 const { Content } = await render(post);
 
 // Search results cut titles off at about 60 characters. Keep the name only when it still fits.
@@ -77,6 +78,26 @@ const pageTitle = withName.length <= 60 ? withName : post.data.title;
           </p>
         </div>
       </article>
+
+      {
+        related.length > 0 && (
+          <section class="mt-16 border-t border-rule pt-8 print:hidden" aria-labelledby="related">
+            <h2 id="related" class="font-mono text-[0.75rem] text-ink-3">Related</h2>
+            <ul role="list" class="mt-1">
+              {related.map((p) => (
+                <li>
+                  <a href={`/writing/${p.id}/`} class="group grid gap-0.5 border-b border-rule py-5">
+                    <span class="w-fit text-[1.15rem] font-medium tracking-[-0.012em] transition-colors group-hover:text-accent">
+                      {p.data.title}
+                    </span>
+                    <span class="text-ink-2">{p.data.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
       <nav class="mt-16 grid gap-6 border-t border-rule pt-8 sm:grid-cols-2 print:hidden" aria-label="More writing">
         {

@@ -3,6 +3,10 @@ title: 'From ESLint and Prettier to Biome: 60× faster, and what we lost'
 description: One Rust binary instead of five packages, the numbers before and after, and the check we had to rebuild.
 date: 2026-09-11
 draft: false
+related:
+  - building-a-commercial-portal
+  - astro-islands-fail-quietly
+  - a-portfolio-with-no-javascript
 ---
 
 Our Business Hub codebase at Kleinanzeigen is about a thousand TypeScript, React and Astro files. For linting and formatting it used ESLint and Prettier, like most JavaScript projects. I replaced both with [Biome](https://biomejs.dev), one tool written in Rust that does both jobs.
