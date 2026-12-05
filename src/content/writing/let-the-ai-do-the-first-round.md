@@ -5,7 +5,7 @@ date: 2027-01-13
 draft: true
 ---
 
-Most work in a small company is checked by someone before it goes out: the quote, the offer, the newsletter, the contract. The check is often the slowest part. Not because checking takes long, but because the work waits until the checker has time. And the first round usually catches small things: a wrong date, a missing price, last year's logo.
+Most work in a startup is checked by someone before it goes out: the code, the release notes, the sales deck, the customer email. The check is often the slowest part. Not because checking takes long, but because the work waits until a reviewer has time. And the first round usually catches small things: a wrong date, a missing price, an old screenshot.
 
 <figure class="diagram">
 <svg viewBox="0 0 440 400" role="img" aria-labelledby="d3-title d3-desc">
@@ -59,11 +59,11 @@ What made it useful wasn't the AI alone. It was writing down our rules: how we s
 
 I test the instructions on real past examples. Two extra lines, asking it to go through each affected page and answer three questions, were enough for it to catch a change that broke something in another part of the product. And if a rule lives in another system, write it into the checklist, because the AI can only check what it can read.
 
-For a small business, the checklist might look like this:
+For a startup, the checklist might look like this:
 
-- **Quotes:** the customer's name and address, prices from the current list, payment terms, a valid-until date.
-- **Newsletters:** dates and prices match the offer, and every link points where the text says it does.
-- **Contracts:** the standard clauses are there, and no placeholder is left in.
+- **Pull requests:** new behaviour has tests, it follows the existing pattern, and there are no secrets in the code.
+- **Release notes:** every item matches what actually shipped, and every link points where the text says it does.
+- **Customer emails:** the right name, the right plan, the right price.
 
 Most teams keep this checklist in one person's head. Writing it down is useful on its own. With an AI check, it gets used every time.
 

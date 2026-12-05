@@ -1,16 +1,16 @@
 ---
 title: 'Give your AI a memory of how your team works'
-description: Why I almost never explain the same thing twice, and how a small team can set up the same thing without writing any code.
+description: Why I almost never explain the same thing twice, and how a startup team can set up the same thing without writing any code.
 date: 2026-12-16
 draft: true
 ---
 
-Out of the box, an AI assistant starts every conversation from zero. So every conversation starts the same way: who the client is, what we decided last week, what went wrong last time. The AI is fast. Explaining things to it again is not.
+Out of the box, an AI assistant starts every conversation from zero. So every conversation starts the same way: who the customer is, what we decided last week, what went wrong last time. The AI is fast. Explaining things to it again is not.
 
 <figure class="diagram">
 <svg viewBox="0 0 440 450" role="img" aria-labelledby="d1-title d1-desc">
 <title id="d1-title">Without and with a shared memory</title>
-<desc id="d1-desc">Without a memory, every day's session starts by explaining everything again before the work. With a shared memory, each session reads the shared notes at the start and writes to them at the end, so every day starts with the work. The notes hold one page per client or project, the decisions and why, what went wrong and the fix, and each status with the date it was checked.</desc>
+<desc id="d1-desc">Without a memory, every day's session starts by explaining everything again before the work. With a shared memory, each session reads the shared notes at the start and writes to them at the end, so every day starts with the work. The notes hold one page per customer or project, the decisions and why, what went wrong and the fix, and each status with the date it was checked.</desc>
 <defs><marker id="d1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs>
 <text class="d-tag" x="20" y="20">WITHOUT A MEMORY</text>
 <rect class="d-box" x="20" y="32" width="124" height="96" rx="6"/>
@@ -48,7 +48,7 @@ Out of the box, an AI assistant starts every conversation from zero. So every co
 <text class="d-tag" x="102" y="277">writes</text>
 <rect class="d-box d-soft" x="20" y="300" width="400" height="136" rx="6"/>
 <text class="d-tag" x="40" y="324">SHARED NOTES, READ AND WRITTEN BY THE AI</text>
-<text class="d-t" x="40" y="350">One page per client or project</text>
+<text class="d-t" x="40" y="350">One page per customer or project</text>
 <text class="d-t2" x="40" y="376">Decisions, and why</text>
 <text class="d-t2" x="40" y="398">What went wrong, and the fix</text>
 <text class="d-t2" x="40" y="420">Status, with the date it was checked</text>
@@ -75,16 +75,18 @@ Writing notes is easy. Keeping them correct takes a few rules, and the AI follow
 - **Link, don't copy.** A fact lives in one place.
 - **Check at the source.** Before repeating a status, look at where it actually lives.
 
-## For a small team, without any code
+## For a startup team
 
-You don't need my setup. Most AI tools can now work from a set of documents you give them. Start with three pages:
+You don't need my setup. Most AI tools can now work from a set of documents you give them, like a project in Claude or ChatGPT, or pages in your wiki. Start with three pages:
 
-- **How we work:** your services, your prices, your tone of voice, the questions customers always ask.
-- **One page per big client:** who they are, what they bought, what they care about, what went wrong before.
+- **Product and customers:** what you sell, who it's for, your pricing, your tone of voice, the questions prospects always ask.
+- **One page per key customer:** who they are, what they use, what they care about, what they've asked for.
 - **Decisions:** what you decided, when, and why.
 
 Give the AI those pages at the start. At the end, ask it: "What should we add to the notes?" Then add it.
 
-Notes written for the AI work just as well for a new colleague, since both need the same context. It's also my partial answer to [the handoff problem](/writing/the-work-got-faster-the-handoffs-didnt/): context that's written down can move to the next person.
+For the engineers, the same idea is a context file in the repository that coding assistants read at the start of every session, like `CLAUDE.md` for Claude Code.
+
+Notes written for the AI work just as well for your next hire, since both need the same context. It's also my partial answer to [the handoff problem](/writing/the-work-got-faster-the-handoffs-didnt/): context that's written down can move to the next person.
 
 What does your team explain again every week?
