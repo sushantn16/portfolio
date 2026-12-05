@@ -11,6 +11,10 @@ interface Props {
   article?: { published: Date; modified: Date; headline: string };
   /** Set on the home page: marks it as the profile page for the Person, which Google uses for name searches. */
   profilePage?: boolean;
+  /** Open Graph type for pages that aren't posts. Only the home page is about the person. */
+  ogType?: 'profile' | 'website';
+  /** Extra JSON-LD nodes for this page, added to the shared graph. */
+  graph?: Record<string, unknown>[];
 }
 
 const {
@@ -19,6 +23,8 @@ const {
   noindex = false,
   article,
   profilePage = false,
+  ogType = 'profile',
+  graph: pageGraph = [],
 } = Astro.props;
 
 const site = Astro.site ?? new URL(profile.url);
@@ -84,6 +90,8 @@ if (article) {
   });
 }
 
+graph.push(...pageGraph);
+
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
 // Astro doesn't evaluate expressions inside HTML comments, so the date goes in via set:html.
@@ -124,7 +132,7 @@ const sourceNote = `<!--
     <Font cssVariable="--font-instrument" preload />
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" />
-    <meta property="og:type" content={article ? 'article' : 'profile'} />
+    <meta property="og:type" content={article ? 'article' : ogType} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title} />
@@ -141,12 +149,12 @@ const sourceNote = `<!--
           <meta property="article:modified_time" content={article.modified.toISOString()} />
           <meta property="article:author" content={profile.url} />
         </>
-      ) : (
+      ) : ogType === 'profile' ? (
         <>
           <meta property="profile:first_name" content="Sushant" />
           <meta property="profile:last_name" content="Nandwani" />
         </>
-      )
+      ) : null
     }
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={jsonLd} />
