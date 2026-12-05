@@ -1,0 +1,4 @@
+# Read by Cloudflare, not served. Workers static assets add the trailing slash with a 307
+# (temporary). These answer first with a 301, so search engines keep only the slash URL.
+/writing /writing/ 301
+/writing/:slug /writing/:slug/ 301
