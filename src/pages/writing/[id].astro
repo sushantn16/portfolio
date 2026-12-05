@@ -24,10 +24,14 @@ interface Props {
 
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
+
+// Search results cut titles off at about 60 characters. Keep the name only when it still fits.
+const withName = `${post.data.title} · ${profile.name}`;
+const pageTitle = withName.length <= 60 ? withName : post.data.title;
 ---
 
 <Base
-  title={`${post.data.title} · ${profile.name}`}
+  title={pageTitle}
   description={post.data.description}
   article={{ published: post.data.date, modified: lastModified(post), headline: post.data.title }}
   noindex={post.data.draft}
