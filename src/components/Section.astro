@@ -14,7 +14,7 @@ const { id, index, title, screenOnly = false } = Astro.props;
   id={id}
   aria-labelledby={`${id}-title`}
   class:list={[
-    'grid gap-7 border-t border-rule py-[clamp(3.5rem,9vw,6.5rem)] lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14',
+    'reveal grid gap-7 border-t border-rule py-[clamp(3.5rem,9vw,6.5rem)] lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14',
     'print:block print:py-4',
     screenOnly && 'print:hidden',
   ]}
