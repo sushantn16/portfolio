@@ -55,29 +55,53 @@ The loop doesn't change between them. Only the tools at each step do.
 Every step above reads and writes the same notes, and they are why the AI never starts from zero. Of everything on this page, this is the part I'd keep if I could only keep one.
 
 <figure class="diagram">
-<svg viewBox="0 0 440 236" role="img" aria-labelledby="d8-title d8-desc">
-<title id="d8-title">The notes in numbers</title>
-<desc id="d8-desc">Since March 2026: 377 sessions, 131 decisions with their reasons, 116 problems solved once, and 89 later sessions that picked up an earlier decision or problem instead of working it out again.</desc>
-<rect class="d-box" x="20" y="12" width="190" height="100" rx="6"/>
-<rect class="d-box" x="230" y="12" width="190" height="100" rx="6"/>
-<rect class="d-box" x="20" y="124" width="190" height="100" rx="6"/>
-<rect class="d-box d-soft" x="230" y="124" width="190" height="100" rx="6"/>
-<text class="d-num" x="36" y="62">377</text>
-<text class="d-t2" x="36" y="92">sessions since March</text>
-<text class="d-num" x="246" y="62">131</text>
-<text class="d-t2" x="246" y="92">decisions, with the why</text>
-<text class="d-num" x="36" y="174">116</text>
-<text class="d-t2" x="36" y="204">problems, solved once</text>
-<text class="d-num d-accent" x="246" y="174">89</text>
-<text class="d-t2" x="246" y="196">sessions that reused</text>
-<text class="d-t2" x="246" y="214">an earlier note</text>
+<svg viewBox="0 0 440 462" role="img" aria-labelledby="d8-title d8-desc">
+<title id="d8-title">How the notes feed the work</title>
+<desc id="d8-desc">The Obsidian vault holds the memory: projects, decisions, problems and sessions. Claude Code reads it at the start of a session and writes to it at the end, and does the work on a branch. It uses tools: the browser, Figma, tests, Slack, Jira and monitoring. The work becomes a pull request, which gets an AI review, and then I decide what ships.</desc>
+<defs><marker id="d8-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<text class="d-tag" x="20" y="20">MEMORY</text>
+<rect class="d-box d-strong" x="20" y="32" width="400" height="60" rx="6"/>
+<text class="d-t" x="40" y="58">Obsidian vault</text>
+<text class="d-t2" x="40" y="80">Projects, decisions, problems, sessions</text>
+<path class="d-line" d="M200 134V96" marker-end="url(#d8-h)"/>
+<path class="d-line" d="M240 94V132" marker-end="url(#d8-h)"/>
+<text class="d-tag" x="192" y="118" text-anchor="end">reads</text>
+<text class="d-tag" x="248" y="118">writes</text>
+<rect class="d-box d-soft" x="20" y="136" width="400" height="60" rx="6"/>
+<text class="d-t" x="40" y="162">Claude Code</text>
+<text class="d-t2" x="40" y="184">Does the work, on a branch</text>
+<path class="d-line" d="M220 198V234" marker-start="url(#d8-h)" marker-end="url(#d8-h)"/>
+<text class="d-tag" x="232" y="220">uses</text>
+<rect class="d-box" x="20" y="236" width="400" height="126" rx="6"/>
+<text class="d-tag" x="36" y="256">HANDS: TOOLS IT CAN USE</text>
+<rect class="d-box d-muted" x="32" y="268" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="162" y="268" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="292" y="268" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="32" y="314" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="162" y="314" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="292" y="314" width="116" height="36" rx="4"/>
+<text class="d-t2" x="90" y="286" text-anchor="middle" dominant-baseline="central">Browser</text>
+<text class="d-t2" x="220" y="286" text-anchor="middle" dominant-baseline="central">Figma</text>
+<text class="d-t2" x="350" y="286" text-anchor="middle" dominant-baseline="central">Tests</text>
+<text class="d-t2" x="90" y="332" text-anchor="middle" dominant-baseline="central">Slack</text>
+<text class="d-t2" x="220" y="332" text-anchor="middle" dominant-baseline="central">Jira</text>
+<text class="d-t2" x="350" y="332" text-anchor="middle" dominant-baseline="central">Monitoring</text>
+<path class="d-line" d="M220 362V378H80V394" marker-end="url(#d8-h)"/>
+<rect class="d-box" x="20" y="396" width="120" height="52" rx="6"/>
+<rect class="d-box d-soft" x="160" y="396" width="120" height="52" rx="6"/>
+<rect class="d-box d-strong d-thick" x="300" y="396" width="120" height="52" rx="6"/>
+<text class="d-t2" x="80" y="422" text-anchor="middle" dominant-baseline="central">Pull request</text>
+<text class="d-t2" x="220" y="422" text-anchor="middle" dominant-baseline="central">AI review</text>
+<text class="d-t2" x="360" y="422" text-anchor="middle" dominant-baseline="central">I decide</text>
+<path class="d-line" d="M140 422H158" marker-end="url(#d8-h)"/>
+<path class="d-line" d="M280 422H298" marker-end="url(#d8-h)"/>
 </svg>
-<figcaption>Counted from the notes on 5 December 2026.</figcaption>
+<figcaption>The notes sit at the top: every session reads them first and writes to them last.</figcaption>
 </figure>
 
-- **It picks up where we left off.** 89 later sessions linked back to an earlier decision or problem and built on it, instead of working it out again.
+- **It picks up where we left off.** Later sessions build on earlier decisions and problems, instead of working them out again.
 - **It knows the details I'd forget.** Writing this page and the posts around it, the notes already knew which Git identity to use for my personal repo, that this site's top bar is shared with the photo gallery so both change together, and the real numbers behind every story. Nothing had to be explained again.
-- **It's plain Markdown in Obsidian.** One note per project, plus notes for decisions, problems and sessions. Nearly 800 notes so far, readable without any special tool.
+- **It's plain Markdown in Obsidian.** One note per project, plus notes for decisions, problems and sessions, readable without any special tool.
 - **Read at the start, written at the end.** Every session starts with the right project note and a summary of the last session, and ends with something written down.
 - **Kept true.** The project note is the main record. Every status carries a "last verified" date. Facts are linked, not copied.
 
