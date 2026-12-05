@@ -3,7 +3,8 @@
 My personal site: who I am, what I work on, and a CV. Photos live at
 [iamsushant.dev/photos](https://iamsushant.dev/photos/), served by the separate [Stilllight](https://github.com/sushantn16/Stilllight) repo.
 
-Built with Astro and Tailwind CSS. It ships no client-side JavaScript.
+Built with Astro and Tailwind CSS. It ships no client-side JavaScript. How it got under a second, and what broke on the
+way: [A portfolio with no JavaScript that loads in under a second](https://iamsushant.dev/writing/a-portfolio-with-no-javascript/).
 
 ## Things to try
 
@@ -44,7 +45,7 @@ XHTML-namespaced elements (an intro and "Read the post" links). Browsers render 
 ## SEO
 
 Every page has a canonical URL, Open Graph tags and one JSON-LD graph: a `Person` (role, employer, universities,
-skills, languages, profiles), the `WebSite`, and a `BlogPosting` on posts. `robots.txt` points to the sitemap.
+skills, languages, profiles), the `WebSite`, a `ProfilePage` on the home page and a `BlogPosting` on posts. `robots.txt` points to the sitemap.
 After launch: verify the domain in Google Search Console and Bing Webmaster Tools, submit `/sitemap.xml`, and link
 the site from LinkedIn, GitHub and the project READMEs.
 
