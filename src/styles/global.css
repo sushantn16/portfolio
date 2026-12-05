@@ -27,27 +27,12 @@
   --text-section--letter-spacing: -0.015em;
 
   --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --animate-rise: rise 1s var(--ease-soft) both;
 }
 
 @theme inline {
   --font-serif: var(--font-instrument);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 1.25rem;
-  }
-}
-
-/* Motion only, no fade: a section half-revealed at the fold must stay readable. */
-@keyframes lift {
-  from {
-    translate: 0 2rem;
-  }
 }
 
 @layer base {
@@ -87,22 +72,6 @@
 
   &:hover {
     text-decoration-color: var(--color-accent);
-  }
-}
-
-/* Sections rise into place as they scroll into view. Pure CSS, so browsers without
-   scroll-driven animations simply show the content. */
-@utility reveal {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      /* Longhands on purpose: the minifier folds a shorthand plus
-         animation-timeline into one declaration that Chrome rejects. */
-      animation-name: lift;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
   }
 }
 
