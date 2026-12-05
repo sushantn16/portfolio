@@ -1,8 +1,7 @@
 ---
 title: 'Rules sort, AI drafts, you decide'
 description: The pattern I use to read a pile of job postings, and why it fits almost any inbox.
-date: 2026-12-09
-draft: true
+date: 2026-12-05
 ---
 
 Every early-stage team has an inbox that eats part of every day: demo requests, job applications, support tickets, partner emails. Most of them need the same few decisions, and many are an obvious no.
