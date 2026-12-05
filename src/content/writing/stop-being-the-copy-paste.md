@@ -56,11 +56,9 @@ In a lot of small companies, one person is the glue between the tools. A custome
 
 At work, before we try a new feature, we need fake users, ads and accounts to try it on. Setting those up used to mean clicking through an internal admin tool. So I built a small set of actions the AI can use directly. There are 38 of them, and each does one thing, like "create a test user". Now the setup is one sentence, and nobody clicks through the admin screens to prepare a test anymore.
 
-## Check the result, even when it says "done"
+## Ask, don't guess
 
-When I tested every one of those 38 actions properly, at least 17 were broken. The worst ones didn't fail loudly. They reported success when the job hadn't actually happened: the account was created, but its subscription was never booked. Now an action that only half-worked says so.
-
-The other fix was to make the AI ask instead of guess. Some actions need to know which existing user an ad belongs to. Without that information, the AI could fill in a made-up email address. Now it's a required question, and the AI asks. For a business, that's the difference between invoicing the wrong Müller and asking "which Müller?"
+Some actions need to know which existing user an ad belongs to. If that's missing, the AI asks for it instead of filling in a made-up email address. Every action also reports clearly whether it fully worked, so "done" really means done. For a business, that's the difference between invoicing the wrong Müller and asking "which Müller?"
 
 ## Small actions, not a free hand
 

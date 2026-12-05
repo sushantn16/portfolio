@@ -68,11 +68,7 @@ The notes also record what isn't a problem. One says, in short: email addresses 
 
 ## Keeping it true is the hard part
 
-Writing notes is easy. Keeping them correct isn't. When I checked my own notebook, every number that had drifted had been copied from another note that was itself correct.
-
-And statuses go stale. When I collected material for my year-end review, my notes still called 26 pieces of work "open". I checked each one where it actually lives: 24 had been finished long ago. The work was done. The notes just never heard about it.
-
-So I keep a few rules, and the AI follows them too:
+Writing notes is easy. Keeping them correct takes a few rules, and the AI follows them too:
 
 - **One main page per project.** Day-to-day notes stay short. People reread the main page, not forty diary entries.
 - **Every status has a date.** "Checked on 3 December" tells you how much to trust it.

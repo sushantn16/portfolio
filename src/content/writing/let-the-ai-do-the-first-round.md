@@ -49,7 +49,7 @@ Most work in a small company is checked by someone before it goes out: the quote
 
 In software, every change is reviewed by a colleague before it goes out, and that review has become a bottleneck. So I set up an AI review that runs on every change automatically, before a person picks it up.
 
-I didn't expect much beyond generic comments. With the right instructions, it caught real mistakes early, not just typos: logic that was wrong, and things done inconsistently. In one change of mine, a batch of items could partly fail. I handled that correctly in one place and wrongly in another, and the AI review pointed at the one I'd missed. It started in one team, and other teams are now adopting it. ([The engineering version](/writing/ai-code-review-on-every-pull-request/) is here.)
+I didn't expect much beyond generic comments. With the right instructions, it caught real mistakes early, not just typos: logic that was wrong, and things done inconsistently. It started in one team, and other teams are now adopting it. ([The engineering version](/writing/ai-code-review-on-every-pull-request/) is here.)
 
 It doesn't replace the human review. A person still reviews every change. They just start from a better place, because the small stuff is already fixed.
 
@@ -57,7 +57,7 @@ It doesn't replace the human review. A person still reviews every change. They j
 
 What made it useful wasn't the AI alone. It was writing down our rules: how we structure things and what we always check. The review reads those rules and checks the work against them.
 
-The instructions need testing too. I replayed old mistakes that had slipped through review, to see whether the AI would catch them now. It missed one: a change that broke something in another part of the product. Two extra lines in its instructions, asking it to go through each affected page and answer three questions, and it caught it. Another mistake it couldn't catch at all, because the rule it broke lived in a different system the AI couldn't see. A rule like that has to be written into the checklist.
+I test the instructions on real past examples. Two extra lines, asking it to go through each affected page and answer three questions, were enough for it to catch a change that broke something in another part of the product. And if a rule lives in another system, write it into the checklist, because the AI can only check what it can read.
 
 For a small business, the checklist might look like this:
 
