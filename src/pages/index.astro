@@ -31,19 +31,19 @@ const rowGrid =
     <!-- The h1 carries the full name: it's the strongest on-page signal for searches on it. -->
     <header class="pt-[clamp(4rem,12vw,9.5rem)] pb-[clamp(3.5rem,9vw,6.5rem)] print:p-0 print:pb-5">
       <p class="hidden font-serif text-[30pt] leading-none print:mb-3 print:block">{profile.name}</p>
-      <p class="flex items-start gap-2.5 font-mono text-[0.8rem] text-ink-2 motion-safe:animate-rise">
+      <p class="flex items-start gap-2.5 font-mono text-[0.8rem] text-ink-2">
         <span class="mt-[0.5em] size-[0.45rem] shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
         {profile.role} at {profile.company} · {profile.location}
       </p>
       <h1
-        class="mt-7 max-w-[15em] font-serif text-statement text-balance motion-safe:animate-rise motion-safe:[animation-delay:80ms] print:mt-2 print:max-w-none print:text-[15pt] [&_em]:text-accent [&_em]:not-italic"
+        class="mt-7 max-w-[15em] font-serif text-statement text-balance print:mt-2 print:max-w-none print:text-[15pt] [&_em]:text-accent [&_em]:not-italic"
       >
         I'm Sushant Nandwani. I build AI-powered products end to end: <em>the systems underneath</em>, the <em>LLM layer</em>,
         and the <em>interface</em> people actually touch.
       </h1>
       <nav
         aria-label="Elsewhere"
-        class="mt-11 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[0.85rem] motion-safe:animate-rise motion-safe:[animation-delay:160ms] print:hidden"
+        class="mt-11 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[0.85rem] print:hidden"
       >
         <a class="group link" href={`mailto:${profile.email}`}>Email <Arrow newTab={false} /></a>
         <a class="group link" href={profile.linkedin} {...external}>LinkedIn <Arrow /></a>
