@@ -50,6 +50,39 @@ Most people use AI to write code. I use it across the whole loop: understanding 
 
 The loop doesn't change between them. Only the tools at each step do.
 
+## Memory: the part that makes the rest work
+
+Every step above reads and writes the same notes, and they are why the AI never starts from zero. Of everything on this page, this is the part I'd keep if I could only keep one.
+
+<figure class="diagram">
+<svg viewBox="0 0 440 236" role="img" aria-labelledby="d8-title d8-desc">
+<title id="d8-title">The notes in numbers</title>
+<desc id="d8-desc">Since March 2026: 377 sessions, 131 decisions with their reasons, 116 problems solved once, and 89 later sessions that picked up an earlier decision or problem instead of working it out again.</desc>
+<rect class="d-box" x="20" y="12" width="190" height="100" rx="6"/>
+<rect class="d-box" x="230" y="12" width="190" height="100" rx="6"/>
+<rect class="d-box" x="20" y="124" width="190" height="100" rx="6"/>
+<rect class="d-box d-soft" x="230" y="124" width="190" height="100" rx="6"/>
+<text class="d-num" x="36" y="62">377</text>
+<text class="d-t2" x="36" y="92">sessions since March</text>
+<text class="d-num" x="246" y="62">131</text>
+<text class="d-t2" x="246" y="92">decisions, with the why</text>
+<text class="d-num" x="36" y="174">116</text>
+<text class="d-t2" x="36" y="204">problems, solved once</text>
+<text class="d-num d-accent" x="246" y="174">89</text>
+<text class="d-t2" x="246" y="196">sessions that reused</text>
+<text class="d-t2" x="246" y="214">an earlier note</text>
+</svg>
+<figcaption>Counted from the notes on 5 December 2026.</figcaption>
+</figure>
+
+- **It picks up where we left off.** 89 later sessions linked back to an earlier decision or problem and built on it, instead of working it out again.
+- **It knows the details I'd forget.** Writing this page and the posts around it, the notes already knew which Git identity to use for my personal repo, that this site's top bar is shared with the photo gallery so both change together, and the real numbers behind every story. Nothing had to be explained again.
+- **It's plain Markdown in Obsidian.** One note per project, plus notes for decisions, problems and sessions. Nearly 800 notes so far, readable without any special tool.
+- **Read at the start, written at the end.** Every session starts with the right project note and a summary of the last session, and ends with something written down.
+- **Kept true.** The project note is the main record. Every status carries a "last verified" date. Facts are linked, not copied.
+
+[How I work with AI](/writing/how-i-work-with-ai/) has the story behind this.
+
 ## 1. Understand
 
 - **From design to code.** Claude Code reads the Figma file directly. In a design feedback round, it reads the designer's comments and fixes each one in the same pull request.
@@ -76,14 +109,6 @@ This is the step I find most useful, because it's where the AI tells me somethin
 - **Data, with Databricks.** Read-only SQL against the data warehouse, to answer product questions before and after a change: how many people a change reaches, and what a rollout did. One of those analyses became a business proposal.
 - **Servers, with Grafana.** Logs and metrics, whenever a change could touch the backend.
 - **One change, measured from every side.** When we switched on HTTP/3 and Brotli at our CDN, four agents measured it in parallel: server traffic in Grafana, real-user speed in RequestMetrics, browser errors in TrackJS, and a check from outside.
-
-## Memory: the notes in the middle
-
-- **Obsidian, as plain Markdown files.** One note per project, plus notes for decisions, problems and sessions. Nearly 800 notes so far.
-- **Read at the start, written at the end.** Every session starts with the right project note and a summary of the last session, and ends with something written down.
-- **Kept true.** The project note is the main record. Every status carries a "last verified" date. Facts are linked, not copied.
-
-[How I work with AI](/writing/how-i-work-with-ai/) has the story behind this.
 
 ## Staying on top of things
 

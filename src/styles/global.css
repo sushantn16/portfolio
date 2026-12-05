@@ -396,6 +396,14 @@
   .diagram .d-dashed {
     stroke-dasharray: 4 4;
   }
+  .diagram .d-num {
+    fill: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 40px;
+  }
+  .diagram .d-num.d-accent {
+    fill: var(--color-accent);
+  }
   .diagram .d-head {
     fill: var(--color-ink-3);
   }
