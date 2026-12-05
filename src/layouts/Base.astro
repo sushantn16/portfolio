@@ -17,6 +17,8 @@ interface Props {
   graph?: Record<string, unknown>[];
   /** Root-relative share image for this page, 1200×630, and its alt text. Defaults to the site image. */
   image?: { src: string; alt: string };
+  /** Geist Mono weights this page uses besides 400 (which every page preloads). */
+  monoWeights?: number[];
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   ogType = 'profile',
   graph: pageGraph = [],
   image,
+  monoWeights = [],
 } = Astro.props;
 
 const site = Astro.site ?? new URL(profile.url);
@@ -133,10 +136,11 @@ const sourceNote = `<!--
     <link rel="alternate" type="application/rss+xml" title={`${profile.name}: writing`} href="/rss.xml" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <!-- The hero name and body copy are above the fold; the mono face can wait. -->
+    <!-- Every face is above the fold: the serif headings, the body copy, and mono in the top bar and
+         date lines. Preloading mono's 400 takes it off the HTML -> font request chain. -->
     <Font cssVariable="--font-instrument" preload />
     <Font cssVariable="--font-geist" preload />
-    <Font cssVariable="--font-geist-mono" />
+    <Font cssVariable="--font-geist-mono" preload={[400, ...monoWeights].map((weight) => ({ weight }))} />
     <meta property="og:type" content={article ? 'article' : ogType} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content="en_GB" />

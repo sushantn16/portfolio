@@ -36,3 +36,14 @@ export function relatedPosts(post: Post, posts: Post[], count = 3): Post[] {
   }
   return posts.filter((p) => p.id !== post.id).slice(0, count);
 }
+
+/**
+ * Geist Mono weights a post shows besides 400, so the page can preload them: 500 for table headers,
+ * 600 for code inside bold text. Without a preload they're found late, behind the HTML.
+ */
+export function extraMonoWeights(body = ''): number[] {
+  const weights: number[] = [];
+  if (/^\|.*\|\s*$/m.test(body)) weights.push(500);
+  if (/\*\*(?=\S)[^*\n]*`[^*\n]*(?<=\S)\*\*/.test(body)) weights.push(600);
+  return weights;
+}

@@ -7,7 +7,16 @@ import TopBar from '../../components/TopBar.astro';
 import ExternalLinksInNewTab from '../../components/ExternalLinksInNewTab.astro';
 import { profile } from '../../data/profile';
 import ogImages from '../../data/og-images.json';
-import { getPosts, lastModified, postDate, readingTime, relatedPosts, transitionName, type Post } from '../../lib/writing';
+import {
+  extraMonoWeights,
+  getPosts,
+  lastModified,
+  postDate,
+  readingTime,
+  relatedPosts,
+  transitionName,
+  type Post,
+} from '../../lib/writing';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -41,6 +50,7 @@ const image = ogImages.includes(post.id) ? { src: `/og/${post.id}.png`, alt: pos
   article={{ published: post.data.date, modified: lastModified(post), headline: post.data.title }}
   noindex={post.data.draft}
   {image}
+  monoWeights={extraMonoWeights(post.body)}
 >
   <TopBar active="writing" />
   <div class="mx-auto max-w-[70rem] px-[clamp(1.25rem,5vw,3.5rem)]">
