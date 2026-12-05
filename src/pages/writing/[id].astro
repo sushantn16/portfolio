@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import TopBar from '../../components/TopBar.astro';
 import ExternalLinksInNewTab from '../../components/ExternalLinksInNewTab.astro';
 import { profile } from '../../data/profile';
+import ogImages from '../../data/og-images.json';
 import { getPosts, lastModified, postDate, readingTime, relatedPosts, transitionName, type Post } from '../../lib/writing';
 
 export async function getStaticPaths() {
@@ -29,6 +30,9 @@ const { Content } = await render(post);
 // Search results cut titles off at about 60 characters. Keep the name only when it still fits.
 const withName = `${post.data.title} · ${profile.name}`;
 const pageTitle = withName.length <= 60 ? withName : post.data.title;
+
+// Drawn by `npm run og:build`, which also lists them in og-images.json. A post without one yet shares the site image.
+const image = ogImages.includes(post.id) ? { src: `/og/${post.id}.png`, alt: post.data.title } : undefined;
 ---
 
 <Base
@@ -36,6 +40,7 @@ const pageTitle = withName.length <= 60 ? withName : post.data.title;
   description={post.data.description}
   article={{ published: post.data.date, modified: lastModified(post), headline: post.data.title }}
   noindex={post.data.draft}
+  {image}
 >
   <TopBar active="writing" />
   <div class="mx-auto max-w-[70rem] px-[clamp(1.25rem,5vw,3.5rem)]">
