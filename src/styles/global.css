@@ -311,6 +311,97 @@
     border: 0;
     border-top: 1px solid var(--color-rule);
   }
+
+  /* Diagrams are inline SVG in the Markdown, so they use the page's fonts and switch
+     with the colour scheme. Text is real text: drawn at 17px in a 440-unit viewBox,
+     it matches the body size on desktop and stays readable on a phone. */
+  .prose .diagram {
+    margin-block: 2.5em;
+  }
+
+  .prose .diagram svg {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    margin-inline: auto;
+    font-family: var(--font-sans);
+    overflow: visible;
+  }
+
+  .prose .diagram figcaption {
+    margin-top: 1em;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-ink-3);
+  }
+
+  .diagram .d-box {
+    fill: var(--color-paper);
+    stroke: var(--color-rule);
+    stroke-width: 1.5;
+  }
+  .diagram .d-strong {
+    stroke: var(--color-ink-3);
+  }
+  .diagram .d-thick {
+    stroke: var(--color-ink);
+    stroke-width: 2.25;
+  }
+  .diagram .d-muted {
+    fill: color-mix(in oklch, var(--color-ink) 7%, var(--color-paper));
+  }
+  .diagram .d-soft {
+    fill: color-mix(in oklch, var(--color-accent) 13%, var(--color-paper));
+    stroke: color-mix(in oklch, var(--color-accent) 45%, var(--color-paper));
+  }
+  .diagram .d-solid {
+    fill: var(--color-accent);
+    stroke: none;
+  }
+  .diagram .d-ghost {
+    fill: none;
+    stroke: var(--color-ink-3);
+    stroke-dasharray: 4 4;
+  }
+  .diagram .d-t {
+    fill: var(--color-ink);
+    font-size: 17px;
+  }
+  .diagram .d-t2 {
+    fill: var(--color-ink-2);
+    font-size: 14.5px;
+  }
+  .diagram .d-tag {
+    fill: var(--color-ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .diagram .d-accent {
+    fill: var(--color-accent);
+  }
+  .diagram .d-on-solid {
+    fill: var(--color-paper);
+  }
+  .diagram .d-line {
+    fill: none;
+    stroke: var(--color-ink-3);
+    stroke-width: 1.5;
+  }
+  .diagram .d-line-accent {
+    stroke: var(--color-accent);
+  }
+  .diagram .d-dashed {
+    stroke-dasharray: 4 4;
+  }
+  .diagram .d-head {
+    fill: var(--color-ink-3);
+  }
+  .diagram .d-head-accent {
+    fill: var(--color-accent);
+  }
 }
 
 /* Code blocks carry both Shiki themes as variables; pick one with the colour scheme. */
