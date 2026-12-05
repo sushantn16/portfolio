@@ -1,6 +1,6 @@
 ---
 title: AI code review on every pull request
-description: Claude Code in GitHub Actions, and why it raises the floor.
+description: 'Every pull request now gets a Claude Code review in GitHub Actions before a human picks it up. It catches logic issues and inconsistent patterns early.'
 date: 2026-04-13
 linkedin: https://www.linkedin.com/posts/sushantnandwani_ai-is-helping-us-write-more-code-than-ever-activity-7449464965029167104-rg85
 ---

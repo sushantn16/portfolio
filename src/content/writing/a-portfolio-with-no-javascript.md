@@ -1,6 +1,6 @@
 ---
 title: A portfolio with no JavaScript that loads in under a second
-description: What I measured while rebuilding this site, what broke, and how I fixed it.
+description: 'How I rebuilt this site with no client-side JavaScript: an inlined stylesheet, fonts that don''t shift the text, and an 808 ms LCP on a slow phone.'
 date: 2026-10-19
 draft: false
 ---

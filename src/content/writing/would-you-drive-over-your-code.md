@@ -1,6 +1,6 @@
 ---
 title: Would you drive over your code?
-description: Notes from performance.now() in Amsterdam.
+description: 'Notes from performance.now() in Amsterdam: why performance and sustainability go together, and a question from Ines Akrap about code you can trust.'
 date: 2025-11-01
 linkedin: https://www.linkedin.com/posts/sushantnandwani_just-got-back-from-performancenow-conference-activity-7390322946655023104-NKYE
 ---

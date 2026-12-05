@@ -1,6 +1,6 @@
 ---
 title: Building a commercial portal for Kleinanzeigen
-description: What mattered architecturally, and where AI actually helped.
+description: 'What mattered when I replaced a 15-year-old micro-frontend setup with one Astro and React portal, and where Claude Code actually helped along the way.'
 date: 2026-04-01
 linkedin: https://www.linkedin.com/posts/sushantnandwani_building-a-commercial-portal-for-kleinanzeigen-activity-7445125717576572929-FddL
 ---

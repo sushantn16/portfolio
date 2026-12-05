@@ -1,6 +1,6 @@
 ---
 title: 'Rules sort, AI drafts, you decide'
-description: The pattern I use to read a pile of job postings, and why it fits almost any inbox.
+description: 'Rules take the clear answers, AI takes the judgement, and a person makes the call. The pattern I use for job postings, and why it fits most inboxes.'
 date: 2026-12-05
 ---
 
