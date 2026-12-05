@@ -41,4 +41,4 @@ I checked it on the live site with Chrome's `pageswap` event, which tells the ol
 
 ## Was it worth it?
 
-For two small sites, yes. Visitors get one place to explore, and I keep two projects I can change on their own. The portfolio still ships no JavaScript at all. The gallery needs a little, to load the photos.
+For two small sites, yes. Visitors get one place to explore, and I keep two projects I can change on their own. Neither site ships any JavaScript. Even the gallery's lightbox is plain links and CSS.
