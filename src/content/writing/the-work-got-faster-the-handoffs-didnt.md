@@ -27,6 +27,32 @@ Agents make the work part even smaller. They don't make the coordination smaller
 
 This is why the gain is hard to see. Say the work was a third of the time, and AI cuts it in half. The feature gets faster by a sixth. On a team board, that looks like nothing changed. Speeding up the part that wasn't the bottleneck never shows up much in the total.
 
+<figure class="diagram">
+<svg viewBox="0 0 440 296" role="img" aria-labelledby="d5a-title d5a-desc">
+<title id="d5a-title">Where the time goes</title>
+<desc id="d5a-desc">Two bars. Before AI, work is a third of the time and coordination two thirds. With AI, the work is halved to a sixth, coordination stays at two thirds, and the whole job is only a sixth shorter.</desc>
+<text class="d-tag" x="20" y="20">BEFORE AI</text>
+<rect class="d-solid" x="20" y="32" width="133.3" height="44"/>
+<rect class="d-box d-muted" x="153.3" y="32" width="266.7" height="44"/>
+<text class="d-t d-on-solid" x="86.7" y="54" text-anchor="middle" dominant-baseline="central">Work</text>
+<text class="d-t" x="286.7" y="54" text-anchor="middle" dominant-baseline="central">Coordination</text>
+<text class="d-tag" x="86.7" y="96" text-anchor="middle">1/3</text>
+<text class="d-tag" x="286.7" y="96" text-anchor="middle">2/3</text>
+<text class="d-tag" x="20" y="136">WITH AI</text>
+<rect class="d-solid" x="20" y="148" width="66.7" height="44"/>
+<rect class="d-box d-muted" x="86.7" y="148" width="266.7" height="44"/>
+<rect class="d-ghost" x="353.3" y="148" width="66.7" height="44"/>
+<text class="d-t d-on-solid" x="53.3" y="170" text-anchor="middle" dominant-baseline="central">Work</text>
+<text class="d-t" x="220" y="170" text-anchor="middle" dominant-baseline="central">Coordination</text>
+<text class="d-t2" x="386.7" y="170" text-anchor="middle" dominant-baseline="central">saved</text>
+<text class="d-tag" x="53.3" y="212" text-anchor="middle">1/6</text>
+<text class="d-tag" x="220" y="212" text-anchor="middle">2/3, UNCHANGED</text>
+<text class="d-t" x="20" y="256">AI halved the work.</text>
+<text class="d-t" x="20" y="280">The whole job took only <tspan class="d-accent">a sixth</tspan> less time.</text>
+</svg>
+<figcaption>The numbers from the example above: work is a third of the time, and AI halves it.</figcaption>
+</figure>
+
 ## The context stays with you
 
 There's a new problem too, and AI created it.
@@ -70,6 +96,42 @@ Opinions are cheapest before anything is built. Once two halves of a bridge exis
 There's a clear limit. Backend and frontend can be done by one full-stack developer. Android and iOS can't, not well. They still need their own expertise.
 
 So I'm not arguing that one person should build everything. I'm arguing for fewer handoffs: wherever one person can own a whole flow, let them. Where a handoff can't be avoided, make the plan precise enough that both ends know exactly where the middle is.
+
+<figure class="diagram">
+<svg viewBox="0 0 440 410" role="img" aria-labelledby="d5b-title d5b-desc">
+<title id="d5b-title">Plan together, build alone</title>
+<desc id="d5b-desc">Step one: product, design, backend, web, Android and iOS plan together in one session and leave with one plan. Step two: one owner builds backend and web. Android and iOS still have their own experts, and the plan says exactly where their work meets.</desc>
+<defs><marker id="d5b-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<text class="d-tag" x="20" y="20">1 · PLAN TOGETHER</text>
+<rect class="d-box" x="20" y="32" width="400" height="108" rx="6"/>
+<rect class="d-box d-muted" x="32" y="44" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="162" y="44" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="292" y="44" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="32" y="92" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="162" y="92" width="116" height="36" rx="4"/>
+<rect class="d-box d-muted" x="292" y="92" width="116" height="36" rx="4"/>
+<text class="d-t2" x="90" y="62" text-anchor="middle" dominant-baseline="central">Product</text>
+<text class="d-t2" x="220" y="62" text-anchor="middle" dominant-baseline="central">Design</text>
+<text class="d-t2" x="350" y="62" text-anchor="middle" dominant-baseline="central">Backend</text>
+<text class="d-t2" x="90" y="110" text-anchor="middle" dominant-baseline="central">Web</text>
+<text class="d-t2" x="220" y="110" text-anchor="middle" dominant-baseline="central">Android</text>
+<text class="d-t2" x="350" y="110" text-anchor="middle" dominant-baseline="central">iOS</text>
+<path class="d-line" d="M220 140V176" marker-end="url(#d5b-h)"/>
+<text class="d-t2" x="232" y="163">One plan everyone shaped</text>
+<text class="d-tag" x="20" y="204">2 · BUILD ALONE</text>
+<rect class="d-box d-soft" x="20" y="216" width="400" height="52" rx="6"/>
+<text class="d-t" x="220" y="242" text-anchor="middle" dominant-baseline="central">One owner: backend and web</text>
+<path class="d-line d-dashed" d="M115 268V300M325 268V300"/>
+<text class="d-tag" x="220" y="288" text-anchor="middle" dominant-baseline="central">AGREED MEETING POINTS</text>
+<rect class="d-box" x="20" y="300" width="190" height="44" rx="6"/>
+<rect class="d-box" x="230" y="300" width="190" height="44" rx="6"/>
+<text class="d-t" x="115" y="322" text-anchor="middle" dominant-baseline="central">Android</text>
+<text class="d-t" x="325" y="322" text-anchor="middle" dominant-baseline="central">iOS</text>
+<text class="d-t2" x="20" y="374">Android and iOS still need their own experts.</text>
+<text class="d-t2" x="20" y="396">There, the plan says exactly where they meet.</text>
+</svg>
+<figcaption>More people in the planning, fewer in the building.</figcaption>
+</figure>
 
 ## What I expect people to say
 
