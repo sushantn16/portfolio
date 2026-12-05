@@ -2,14 +2,14 @@
 updated: 2026-12-05
 ---
 
-Most people use AI to write code. I use it across the whole loop: understanding the problem, building the change, reviewing it, and checking what actually happened for real users. Each step has its own sources, and all of them feed the same notes.
+Most people use AI to write code. I use it across the whole loop: understanding the problem, building the change, reviewing it, and checking what actually happened for real users. Each step has its own sources, and all of them feed the same notes. And it works the same across the stack: backend services, web frontends, and the Android and iOS apps.
 
 <figure class="diagram">
 <svg viewBox="0 0 440 420" role="img" aria-labelledby="d7-title d7-desc">
 <title id="d7-title">How I work with AI: a loop of four steps</title>
-<desc id="d7-desc">A loop of four steps around a shared memory. One, understand: Figma designs, Jira tickets and Slack threads. Two, build: Claude Code on a branch, with Playwright tests. Three, review: an AI review, a pull request template, and I decide. Four, measure: TrackJS errors, RequestMetrics real-user speed, Databricks data and Grafana metrics. Then back to understand. Every step reads and writes the same notes.</desc>
+<desc id="d7-desc">The same loop for backend, web, Android and iOS: four steps around a shared memory. One, understand: Figma designs, Jira tickets and Slack threads. Two, build: Claude Code on a branch, with Playwright tests. Three, review: an AI review, a pull request template, and I decide. Four, measure: TrackJS errors, RequestMetrics real-user speed, Databricks data and Grafana metrics. Then back to understand. Every step reads and writes the same notes.</desc>
 <defs><marker id="d7-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 10 5 0 10z"/></marker></defs>
-<text class="d-tag" x="20" y="20">THE LOOP</text>
+<text class="d-tag" x="20" y="20">ONE LOOP FOR BACKEND, WEB, ANDROID AND iOS</text>
 <rect class="d-box d-strong" x="20" y="40" width="170" height="150" rx="6"/>
 <text class="d-tag" x="34" y="64">1 · UNDERSTAND</text>
 <text class="d-t2" x="34" y="92">Figma designs</text>
@@ -41,6 +41,14 @@ Most people use AI to write code. I use it across the whole loop: understanding 
 </svg>
 <figcaption>Four steps, one loop. Every step reads and writes the same notes.</figcaption>
 </figure>
+
+## Across the stack
+
+- **Backend:** Java and Spring Boot services. Tests for every change, and Grafana for what the services do in production.
+- **Web:** Astro and React frontends. Playwright in a real browser, TrackJS for errors and RequestMetrics for real-user speed.
+- **Android and iOS:** both apps run locally, on the Android emulator and the iPhone simulator, so the AI can check a change on a device, not only in code. Recently I built a feature in our Android app, a codebase I don't usually work in, by following the app's own templates.
+
+The loop doesn't change between them. Only the tools at each step do.
 
 ## 1. Understand
 
