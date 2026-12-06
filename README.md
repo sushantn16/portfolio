@@ -31,7 +31,7 @@ What keeps it fast:
 ## Share images
 
 `npm run build && npm run og:build` draws a 1200×630 image for every published post (the house, with the Writing
-floor hatched) and the site's `public/og.png`, using the system Chrome through `playwright-core`. Commit the PNGs.
+floor lit) and the site's `public/og.png`, using the system Chrome through `playwright-core`. Commit the PNGs.
 
 ## Writing
 

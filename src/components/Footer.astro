@@ -5,10 +5,9 @@ const updated = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric
 ---
 
 <footer
-  class="label flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-rule pt-6 pb-[max(4rem,env(safe-area-inset-bottom))] text-[0.8125rem] text-ink-3 print:hidden"
+  class="label flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-rule pt-6 pb-[max(4rem,env(safe-area-inset-bottom))] text-[0.875rem] text-ink-3 print:hidden"
 >
   <span>© {new Date().getFullYear()} {profile.name}, Berlin</span>
-  <span>No JavaScript. The house is an SVG drawing; the floors light up with CSS.</span>
   <span>
     Updated {updated}. <a class="link" href="/rss.xml">RSS</a>
   </span>

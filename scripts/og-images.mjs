@@ -47,7 +47,7 @@ const posts = readdirSync(postsDir)
 const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-// Same tokens and line weights as the site, light scheme. `floor` hatches one floor of the house, as the page
+// Same tokens and line weights as the site, light scheme. `floor` lights one floor of the house, as the page
 // does for the section you're reading: 4 is Writing.
 const page = ({ label, title, size = 92, floor, byline = '<b>Sushant Nandwani</b>, iamsushant.dev' }) => `<!doctype html>
 <html><head><meta charset="utf-8"><style>
@@ -77,8 +77,8 @@ const page = ({ label, title, size = 92, floor, byline = '<b>Sushant Nandwani</b
   .ln-thin { stroke-width: 0.6; stroke: var(--color-ink-3); }
   .hit { fill: transparent; } .glow, .leader { display: none; }
   .glass { fill: var(--color-glass); } .lamp { fill: var(--color-glass); stroke: var(--color-ink); }
-  .hatch { fill: url(#hatch); opacity: 0; } .hatch-line { stroke: var(--color-accent); stroke-width: 0.9; }
-  ${floor === undefined ? '' : `.floor[data-f="${floor}"] .hatch { opacity: 1; }`}
+  .light { fill: oklch(85% 0.13 80); opacity: 0; }
+  ${floor === undefined ? '' : `.floor[data-f="${floor}"] .light { opacity: 1; }`}
   .sign { fill: var(--color-ink); font-size: 10.5px; font-weight: 700; letter-spacing: 2.4px; text-anchor: middle; }
   .plate { fill: var(--color-accent); } .plate-text { fill: var(--color-paper); font-size: 9px; font-weight: 700; text-anchor: middle; }
 </style></head>

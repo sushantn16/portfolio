@@ -20,12 +20,26 @@ const pct = (y: number) => `${((y / H) * 100).toFixed(2)}%`;
 
 // The upper floors, top down. Windows get shorter towards the roof, and plainer: a pediment over the
 // first floor (the grand one), a cornice cap on the second, a keystone on the third, nothing on the fourth.
-const upper = [
-  { n: 4, top: 116, bottom: 188, winTop: 132, winH: 40, deco: 'plain', lit: [1] },
-  { n: 3, top: 188, bottom: 264, winTop: 204, winH: 46, deco: 'keystone', lit: [3] },
-  { n: 2, top: 264, bottom: 342, winTop: 282, winH: 48, deco: 'cap', lit: [0] },
-  { n: 1, top: 342, bottom: 422, winTop: 362, winH: 50, deco: 'pediment', lit: [1, 4] },
-] as const;
+/** The light in a flat that's home at night: a lamp, a warm ceiling light, or the blue of a TV. */
+type Tone = 'amber' | 'warm' | 'tv';
+
+interface UpperFloor {
+  n: number;
+  top: number;
+  bottom: number;
+  winTop: number;
+  winH: number;
+  deco: 'plain' | 'keystone' | 'cap' | 'pediment';
+  /** Which windows (by axis) are lit at night, and in what light. */
+  lit: Partial<Record<number, Tone>>;
+}
+
+const upper: UpperFloor[] = [
+  { n: 4, top: 116, bottom: 188, winTop: 132, winH: 40, deco: 'plain', lit: { 1: 'amber', 4: 'warm' } },
+  { n: 3, top: 188, bottom: 264, winTop: 204, winH: 46, deco: 'keystone', lit: { 3: 'tv' } },
+  { n: 2, top: 264, bottom: 342, winTop: 282, winH: 48, deco: 'cap', lit: { 0: 'warm' } },
+  { n: 1, top: 342, bottom: 422, winTop: 362, winH: 50, deco: 'pediment', lit: { 1: 'amber', 4: 'warm' } },
+];
 
 /** A casement window: frame, glass, transom and mullion, with a sill. */
 function windowPaths(cx: number, y: number, h: number, w = 30) {
@@ -63,10 +77,6 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
   <div class="house-frame">
     <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
       <defs>
-        <!-- Hatching, the way a drawing marks what it's pointing at. -->
-        <pattern id="hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <path d="M0 0V3.2" class="hatch-line" />
-        </pattern>
         <radialGradient id="lamp-glow">
           <stop offset="0" stop-color="var(--color-lamp)" stop-opacity="0.32" />
           <stop offset="1" stop-color="var(--color-lamp)" stop-opacity="0" />
@@ -93,8 +103,8 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
               <g>
                 <polygon points={`${cx - 19},56 ${cx},42 ${cx + 19},56`} class="wall" />
                 <rect x={cx - 15} y="56" width="30" height="36" class="wall" />
-                <rect {...win.glass} class:list={['glass', cx === 180 && 'night']} />
-                <rect {...win.glass} class="hatch" />
+                <rect {...win.glass} class:list={['glass', cx === 180 && 'night warm']} />
+                <rect {...win.glass} class="light" />
                 <rect {...win.frame} class="ln" />
                 <path d={win.bars} class="ln" />
                 <path d={win.glazing} class="ln-glazing" />
@@ -130,8 +140,8 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
               const top = floor.winTop;
               return (
                 <g>
-                  <rect {...win.glass} class:list={['glass', floor.lit.includes(i as never) && 'night']} />
-                  <rect {...win.glass} class="hatch" />
+                  <rect {...win.glass} class:list={['glass', floor.lit[i] && `night ${floor.lit[i]}`]} />
+                  <rect {...win.glass} class="light" />
                   <rect {...win.frame} class="ln" />
                   <path d={win.bars} class="ln" />
                   <path d={win.glazing} class="ln-glazing" />
@@ -165,8 +175,8 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
       <a href="/photos/" tabindex="-1" class="floor" data-f="shop">
         <rect x="30" y="438" width="112" height="17" class="wall" />
         <text x="86" y="450.5" class="sign">STILLLIGHT</text>
-        <rect x="32.5" y="462.5" width="107" height="67" class="glass night" />
-        <rect x="32.5" y="462.5" width="107" height="67" class="hatch" />
+        <rect x="32.5" y="462.5" width="107" height="67" class="glass night amber" />
+        <rect x="32.5" y="462.5" width="107" height="67" class="light" />
         <rect x="30" y="460" width="112" height="72" class="ln" />
         <path d="M67 460V532M105 460V532" class="ln" />
         <rect x="30" y="532" width="112" height="8" class="wall" />
@@ -184,8 +194,8 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
       <!-- Ground floor, middle: the front door, under a fanlight. The door is Contact. -->
       <a href="#contact" tabindex="-1" class="floor" data-f="0" style="animation-timeline: --f0">
         <path d="M156 540V486A24 24 0 0 1 204 486V540" class="wall" />
-        <path d="M164 486A16 16 0 0 1 196 486Z" class="glass night" />
-        <path d="M164 486A16 16 0 0 1 196 486Z" class="hatch" />
+        <path d="M164 486A16 16 0 0 1 196 486Z" class="glass night warm" />
+        <path d="M164 486A16 16 0 0 1 196 486Z" class="light" />
         <path d="M164 540V486A16 16 0 0 1 196 486V540" class="ln" />
         <path d="M164 486H196M180 486L168.7 474.7M180 486V470M180 486L191.3 474.7M180 486V540" class="ln" />
         <path d="M167.5 492h9v20h-9zM183.5 492h9v20h-9zM167.5 518h9v16h-9zM183.5 518h9v16h-9z" class="ln-thin" />
@@ -201,7 +211,7 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
           return (
             <g>
               <rect {...win.glass} class="glass" />
-              <rect {...win.glass} class="hatch" />
+              <rect {...win.glass} class="light" />
               <rect {...win.frame} class="ln" />
               <path d={win.bars} class="ln" />
               <path d={win.glazing} class="ln-glazing" />
@@ -242,7 +252,7 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
           >
             <span>{f.label}</span>
             <span class="sr-only">, {f.n === 0 ? 'ground floor' : `floor ${f.n}`}</span>
-            <span class="lift-button" aria-hidden="true">{f.n}</span>
+            <span class="lift-button" aria-hidden="true">{f.n}<span class="lift-lit">{f.n}</span></span>
           </a>
         ))
       }
@@ -270,6 +280,10 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
 
   .house {
     --label-w: 7.25rem;
+    /* The light in a window when its floor is on: lamp-warm, a touch deeper by day so it shows on white.
+       Plain values per scheme, set with a media query below. */
+    --house-light: oklch(85% 0.13 80);
+    --house-glass: oklch(96% 0.006 250);
     --line: var(--color-ink);
     margin: 0;
   }
@@ -345,24 +359,21 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
     text-anchor: middle;
   }
 
-  /* The glass takes the light. --on goes from 0 to 1 when the floor is hovered or on screen. */
+  /* Each pane has a light layer over it, in lamp colour, whose opacity follows --on (0 to 1 while the floor is
+     hovered or on screen): the lights come on where you are, by day and by night. Opacity, not a colour mix:
+     Chrome computes color-mix() driven by an animated custom property correctly but paints the SVG fill black. */
   .house .floor {
     cursor: pointer;
     transition: --on 0.35s var(--ease-soft);
   }
   .house .glass {
-    fill: var(--color-glass);
+    fill: var(--house-glass);
     stroke: none;
   }
-  /* By day the floor you're on is hatched in Berliner Blau; at night its lights come on instead. */
-  .house .hatch {
-    fill: url(#hatch);
+  .house .light {
+    fill: var(--house-light);
     stroke: none;
     opacity: var(--on);
-  }
-  .house .hatch-line {
-    stroke: var(--color-accent);
-    stroke-width: 0.9;
   }
 
   .house .glow {
@@ -375,15 +386,20 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
   }
 
   @media (prefers-color-scheme: dark) {
-    /* Night. A few flats are home, the shop window is lit, and so is the lamp. */
-    .house .glass {
-      fill: color-mix(in oklab, var(--color-lamp) calc(var(--on) * 100%), var(--color-glass));
+    .house {
+      --house-light: oklch(84% 0.12 80);
+      --house-glass: oklch(15% 0.03 262);
     }
-    .house .hatch {
-      display: none;
+    /* Night. A few flats are home, each in its own light: a lamp, a warm ceiling light, the blue of a TV.
+       The shop window is lit, and so is the gas lamp. */
+    .house .glass.amber {
+      fill: oklch(62% 0.12 65);
     }
-    .house .glass.night {
-      fill: color-mix(in oklab, var(--color-lamp) max(70%, calc(var(--on) * 100%)), var(--color-glass));
+    .house .glass.warm {
+      fill: oklch(70% 0.075 90);
+    }
+    .house .glass.tv {
+      fill: oklch(52% 0.075 240);
     }
     .house .glow {
       opacity: 1;
@@ -412,13 +428,14 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
     line-height: 1;
     letter-spacing: 0.02em;
     white-space: nowrap;
-    color: color-mix(in oklch, var(--color-accent) calc(var(--on) * 100%), var(--color-ink-2));
+    color: var(--color-ink-2);
     transition: --on 0.35s var(--ease-soft);
   }
   .floor-label:focus-visible {
     outline-offset: 0;
   }
   .lift-button {
+    position: relative;
     display: grid;
     place-items: center;
     width: 1.3rem;
@@ -427,7 +444,19 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
     border-radius: 50%;
     font-size: 0.75rem;
     font-variant-numeric: lining-nums;
-    background: color-mix(in oklch, var(--color-wash) calc(var(--on) * 100%), transparent);
+  }
+  /* The lit state is a second button on top, faded in by opacity. Colours aren't mixed from --on: Chrome
+     computes such a mix correctly but doesn't always repaint it, so text and fills came out wrong. */
+  .lift-lit {
+    position: absolute;
+    inset: -1px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--house-light);
+    box-shadow: 0 0 6px var(--house-light);
+    color: oklch(21% 0.015 258);
+    opacity: var(--on);
   }
   .lift-button-blank {
     visibility: hidden;
@@ -437,7 +466,7 @@ const linkCss = [...floors.map((f) => String(f.n)), 'shop']
     margin-top: 1rem;
     padding-left: var(--label-w);
     color: var(--color-ink-2);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     text-wrap: pretty;
   }
 
