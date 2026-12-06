@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
       <guid isPermaLink="true">${link}</guid>
       <pubDate>${post.data.date.toUTCString()}</pubDate>
       <description>${escape(post.data.description)}</description>
-      <h:a class="read" href="${link}">Read the post →</h:a>
+      <h:a class="read" href="${link}">Read the post</h:a>
     </item>`;
     })
     .join('\n');
@@ -40,7 +40,7 @@ export const GET: APIRoute = async ({ site }) => {
       <h:h1>Writing by ${escape(profile.name)}</h:h1>
       <h:p class="lede">This is a feed. Paste its address into a feed reader and new posts come to you:</h:p>
       <h:code>${feedUrl}</h:code>
-      <h:p class="links"><h:a href="${base.href}">← Back to the site</h:a> · <h:a href="https://aboutfeeds.com">What is a feed?</h:a></h:p>
+      <h:p class="links"><h:a href="${base.href}">Back to the site</h:a>, or <h:a href="https://aboutfeeds.com">What is a feed?</h:a></h:p>
     </h:header>
     <title>${escape(profile.name)}</title>
     <link>${base.href}</link>

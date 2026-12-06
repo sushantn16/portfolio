@@ -1,0 +1,30 @@
+---
+import type { Floor } from '../data/house';
+
+interface Props {
+  floor: Floor;
+  /** The heading, when it differs from the floor's short label. */
+  title?: string;
+  /** Leave the section out of the printed CV. */
+  screenOnly?: boolean;
+  /** The last floor: tall enough for its top to reach the line that lights it, even on a tall screen. */
+  last?: boolean;
+}
+
+const { floor, title = floor.label, screenOnly = false, last = false } = Astro.props;
+---
+
+<!-- One floor of the house: the section names a view timeline, and the drawing lights the matching floor while it's on screen. -->
+<section
+  id={floor.id}
+  aria-labelledby={`${floor.id}-title`}
+  class:list={['floor-section scroll-mt-8 border-t border-rule pt-8 pb-16 print:break-inside-auto print:pt-3 print:pb-4', screenOnly && 'print:hidden', last && 'min-h-[62vh] print:min-h-0']}
+  style={`view-timeline-name: --f${floor.n}`}
+>
+  <h2 id={`${floor.id}-title`} class="font-din text-[1.625rem] leading-tight font-bold tracking-[0.005em] print:text-[15pt]">
+    {title}
+  </h2>
+  <div class="mt-6 print:mt-2">
+    <slot />
+  </div>
+</section>

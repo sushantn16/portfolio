@@ -14,21 +14,24 @@ Built with Astro and Tailwind CSS. It ships no client-side JavaScript.
 
 ## Performance
 
-Measured on a local build with Chrome's mobile emulation (4× CPU slowdown, Slow 4G):
-LCP 873 ms, CLS 0.02. Lighthouse scores 100 for accessibility, best practices and SEO.
+Lighthouse 13, mobile, on the production build (2026-12-06): 100 for performance, accessibility, best practices and
+SEO on the home page, the writing index, posts and the AI setup page. LCP 0.6–0.8 s, CLS 0.
 
 What keeps it fast:
 
-- **No JavaScript.** Motion is CSS only. The hero fades in, sections rise as they scroll into view
-  (`animation-timeline: view()`), and a progress hairline is driven by `scroll()`. Browsers without
-  scroll-driven animations just show the content, and `prefers-reduced-motion` turns all of it off.
-- **The CSS is inlined.** It's about 5 kB gzipped, so a separate stylesheet would cost more as a
-  render-blocking request than it saves in caching.
-- **Fonts are self-hosted** through Astro's Fonts API: Latin subset only, no italics, and the two
-  above-the-fold faces preloaded. Each face gets a metric-matched fallback (`size-adjust`), so text barely moves when
-  the real font arrives.
-- **Stable layout.** Widths are in `rem` rather than `ch`, which changes with the font. On phones the
-  intro paragraph reserves four lines, because the fallback font wraps it one line longer.
+- **No JavaScript.** The house on the home page is an inline SVG. Each section names a view timeline, the page shares
+  them with `timeline-scope`, and a registered `--on` property lights the matching floor while you read it. Browsers
+  without scroll-driven animations show the drawing unlit.
+- **The CSS is inlined.** It's small enough that a separate stylesheet would cost more as a render-blocking request
+  than it saves in caching.
+- **Almost no fonts.** Text is set in Charter, a system font (Cambria or Noto Serif where there's no Charter), so it
+  never reflows when a font arrives. The only downloads are D-DIN's two weights (SIL OFL, in `src/assets/fonts`) for
+  headings, labels and the drawing, preloaded.
+
+## Share images
+
+`npm run build && npm run og:build` draws a 1200×630 image for every published post (the house, with the Writing
+floor hatched) and the site's `public/og.png`, using the system Chrome through `playwright-core`. Commit the PNGs.
 
 ## Writing
 

@@ -1,0 +1,475 @@
+---
+/*
+ * No. 16: the front of a Berlin Altbau, drawn as an elevation. Every floor is a section of the home page,
+ * from the attic (About) down to the front door (Contact); the shop on the ground floor is the photo gallery.
+ *
+ * The drawing is decoration (aria-hidden). The floor labels next to it are real links, so they're readable at
+ * any size and work with a keyboard and a screen reader. A floor lights up while you hover its label, and,
+ * with scroll-driven animations, while its section is on screen. In dark mode it's night: some windows are lit
+ * and the gas lamp is on. No JavaScript anywhere.
+ *
+ * The house number is 16, as in github.com/sushantn16.
+ */
+import { floors } from '../data/house';
+
+const W = 380;
+const H = 556;
+const GROUND = 540;
+const axes = [52, 116, 180, 244, 308];
+const pct = (y: number) => `${((y / H) * 100).toFixed(2)}%`;
+
+// The upper floors, top down. Windows get shorter towards the roof, and plainer: a pediment over the
+// first floor (the grand one), a cornice cap on the second, a keystone on the third, nothing on the fourth.
+const upper = [
+  { n: 4, top: 116, bottom: 188, winTop: 132, winH: 40, deco: 'plain', lit: [1] },
+  { n: 3, top: 188, bottom: 264, winTop: 204, winH: 46, deco: 'keystone', lit: [3] },
+  { n: 2, top: 264, bottom: 342, winTop: 282, winH: 48, deco: 'cap', lit: [0] },
+  { n: 1, top: 342, bottom: 422, winTop: 362, winH: 50, deco: 'pediment', lit: [1, 4] },
+] as const;
+
+/** A casement window: frame, glass, transom and mullion, with a sill. */
+function windowPaths(cx: number, y: number, h: number, w = 30) {
+  const half = w / 2;
+  const transom = y + 2.5 + (h - 5) * 0.3;
+  // Each casement below the transom light has one glazing bar, halfway down.
+  const bar = transom + (y + h - 2.5 - transom) / 2;
+  return {
+    frame: { x: cx - half, y, width: w, height: h },
+    glass: { x: cx - half + 2.5, y: y + 2.5, width: w - 5, height: h - 5 },
+    bars: `M${cx - half + 2.5} ${transom}H${cx + half - 2.5}M${cx} ${transom}V${y + h - 2.5}`,
+    glazing: `M${cx - half + 2.5} ${bar}H${cx + half - 2.5}`,
+    sill: { x: cx - half - 3, y: y + h, width: w + 6, height: 3 },
+  };
+}
+
+// Roof slates: horizontal lines across the mansard, clipped to its slope.
+const roofEdge = (y: number) => 16 + ((98 - y) * 24) / 58;
+const slates = [52, 64, 76, 88].map((y) => `M${roofEdge(y)} ${y}H${W - roofEdge(y)}`).join('');
+
+const dentils = Array.from({ length: 40 }, (_, i) => 22 + i * 8);
+const balusters = Array.from({ length: 9 }, (_, i) => 156 + i * 6);
+const paving = Array.from({ length: 16 }, (_, i) => 12 + i * 24);
+
+// Hovering a label lights its floor and hovering a floor lights its label. Generated, because :has() needs one rule per floor.
+const linkCss = [...floors.map((f) => String(f.n)), 'shop']
+  .map(
+    (k) =>
+      `.house:has([data-f="${k}"]:is(:hover,:focus-visible)) [data-f="${k}"]{--on:1}`,
+  )
+  .join('');
+---
+
+<figure class="house" aria-labelledby="house-caption">
+  <div class="house-frame">
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Hatching, the way a drawing marks what it's pointing at. -->
+        <pattern id="hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0V3.2" class="hatch-line" />
+        </pattern>
+        <radialGradient id="lamp-glow">
+          <stop offset="0" stop-color="var(--color-lamp)" stop-opacity="0.32" />
+          <stop offset="1" stop-color="var(--color-lamp)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Street -->
+      <path class="ln-thin" d={paving.map((x) => `M${x} ${GROUND}V${GROUND + 12}`).join('')} />
+      <path class="ln-ground" d={`M0 ${GROUND}H${W}`} />
+      <path class="ln" d={`M0 ${GROUND + 12}H${W}`} />
+
+      <!-- Roof, chimneys and dormers: the attic is About -->
+      <a href="#about" tabindex="-1" class="floor" data-f="5" style="animation-timeline: --f5">
+        <rect x="73" y="15" width="22" height="4" class="wall" />
+        <rect x="76" y="19" width="16" height="21" class="wall" />
+        <rect x="263" y="21" width="22" height="4" class="wall" />
+        <rect x="266" y="25" width="16" height="15" class="wall" />
+        <polygon points="16,98 40,40 340,40 364,98" class="wall" transform="translate(-12 0)" />
+        <path class="ln-thin" d={slates} transform="translate(-12 0)" />
+        {
+          [116, 180, 244].map((cx) => {
+            const win = windowPaths(cx, 60, 26, 22);
+            return (
+              <g>
+                <polygon points={`${cx - 19},56 ${cx},42 ${cx + 19},56`} class="wall" />
+                <rect x={cx - 15} y="56" width="30" height="36" class="wall" />
+                <rect {...win.glass} class:list={['glass', cx === 180 && 'night']} />
+                <rect {...win.glass} class="hatch" />
+                <rect {...win.frame} class="ln" />
+                <path d={win.bars} class="ln" />
+                <path d={win.glazing} class="ln-glazing" />
+              </g>
+            );
+          })
+        }
+        <rect x="20" y="40" width="320" height="58" class="hit" />
+      </a>
+
+      <!-- The wall, the main cornice with its dentils, and the string courses between floors -->
+      <rect x="20" y="116" width="320" height={GROUND - 116} class="wall wall-outline" />
+      <rect x="12" y="98" width="336" height="6" class="wall" />
+      <rect x="16" y="104" width="328" height="6" class="wall" />
+      <path class="ln-thin" d={dentils.map((x) => `M${x} 110h4v4h-4z`).join('')} />
+      <path class="ln" d="M20 188H340M20 264H340M20 342H340" />
+      <rect x="16" y="422" width="328" height="8" class="wall" />
+
+      {
+        upper.map((floor) => (
+          <a
+            href={`#${floors.find((f) => f.n === floor.n)!.id}`}
+            tabindex="-1"
+            class="floor"
+            data-f={floor.n}
+            style={`animation-timeline: --f${floor.n}`}
+          >
+            <rect x="20" y={floor.top} width="320" height={floor.bottom - floor.top} class="hit" />
+            {axes.map((cx, i) => {
+              // The middle window of the second floor is a door onto the balcony.
+              const door = floor.n === 2 && i === 2;
+              const win = windowPaths(cx, floor.winTop, door ? 56 : floor.winH);
+              const top = floor.winTop;
+              return (
+                <g>
+                  <rect {...win.glass} class:list={['glass', floor.lit.includes(i as never) && 'night']} />
+                  <rect {...win.glass} class="hatch" />
+                  <rect {...win.frame} class="ln" />
+                  <path d={win.bars} class="ln" />
+                  <path d={win.glazing} class="ln-glazing" />
+                  {!door && <rect {...win.sill} class="wall" />}
+                  {floor.deco === 'pediment' && (
+                    <>
+                      <polygon points={`${cx - 20},${top - 3} ${cx},${top - 13} ${cx + 20},${top - 3}`} class="wall" />
+                      <path d={`M${cx - 20} ${top - 3}H${cx + 20}`} class="ln" />
+                    </>
+                  )}
+                  {floor.deco === 'cap' && <rect x={cx - 19} y={top - 7} width="38" height="4" class="wall" />}
+                  {floor.deco === 'keystone' && <path d={`M${cx - 3} ${top}l-1 -6h8l-1 6z`} class="wall" />}
+                </g>
+              );
+            })}
+            {floor.n === 2 && (
+              <g>
+                <path
+                  d={`M154 322H206${balusters.map((x) => `M${x} 323V338`).join('')}`}
+                  class="ln"
+                />
+                <rect x="150" y="338" width="60" height="4" class="wall" />
+                <path d="M156 342l3 7 3 -7M198 342l3 7 3 -7" class="ln" />
+              </g>
+            )}
+          </a>
+        ))
+      }
+
+      <!-- Ground floor, left: the shop. Stilllight sells nothing; it's where the photos are. -->
+      <a href="/photos/" tabindex="-1" class="floor" data-f="shop">
+        <rect x="30" y="438" width="112" height="17" class="wall" />
+        <text x="86" y="450.5" class="sign">STILLLIGHT</text>
+        <rect x="32.5" y="462.5" width="107" height="67" class="glass night" />
+        <rect x="32.5" y="462.5" width="107" height="67" class="hatch" />
+        <rect x="30" y="460" width="112" height="72" class="ln" />
+        <path d="M67 460V532M105 460V532" class="ln" />
+        <rect x="30" y="532" width="112" height="8" class="wall" />
+        {
+          [48.5, 86, 123.5].map((cx, i) => (
+            <g>
+              <rect x={cx - 6} y={500 - i * 3} width="12" height="15" class="wall" />
+              <rect x={cx - 3.5} y={502.5 - i * 3} width="7" height="8" class="ln-thin" />
+            </g>
+          ))
+        }
+        <rect x="24" y="434" width="124" height="106" class="hit" />
+      </a>
+
+      <!-- Ground floor, middle: the front door, under a fanlight. The door is Contact. -->
+      <a href="#contact" tabindex="-1" class="floor" data-f="0" style="animation-timeline: --f0">
+        <path d="M156 540V486A24 24 0 0 1 204 486V540" class="wall" />
+        <path d="M164 486A16 16 0 0 1 196 486Z" class="glass night" />
+        <path d="M164 486A16 16 0 0 1 196 486Z" class="hatch" />
+        <path d="M164 540V486A16 16 0 0 1 196 486V540" class="ln" />
+        <path d="M164 486H196M180 486L168.7 474.7M180 486V470M180 486L191.3 474.7M180 486V540" class="ln" />
+        <path d="M167.5 492h9v20h-9zM183.5 492h9v20h-9zM167.5 518h9v16h-9zM183.5 518h9v16h-9z" class="ln-thin" />
+        <rect x="206" y="476" width="16" height="12" rx="1.5" class="plate" />
+        <text x="214" y="485.3" class="plate-text">16</text>
+        <rect x="154" y="462" width="72" height="78" class="hit" />
+      </a>
+
+      <!-- Ground floor, right: two windows, and a bike leaning on the wall -->
+      {
+        axes.slice(3).map((cx) => {
+          const win = windowPaths(cx, 458, 56);
+          return (
+            <g>
+              <rect {...win.glass} class="glass" />
+              <rect {...win.glass} class="hatch" />
+              <rect {...win.frame} class="ln" />
+              <path d={win.bars} class="ln" />
+              <path d={win.glazing} class="ln-glazing" />
+              <rect {...win.sill} class="wall" />
+            </g>
+          );
+        })
+      }
+      <g class="bike">
+        <circle cx="284" cy="530" r="10" class="ln" />
+        <circle cx="318" cy="530" r="10" class="ln" />
+        <path d="M284 530L299 530L294 513L284 530M294 513H312L299 530M312 513L318 530M290 512H298M312 513L315 508" class="ln" />
+      </g>
+
+      <!-- A Berlin gas lamp. Lit at night. -->
+      <circle cx="362" cy="461" r="30" fill="url(#lamp-glow)" class="glow" />
+      <path d="M362 470V532" class="ln-strong" />
+      <rect x="358.5" y="532" width="7" height="8" class="wall" />
+      <polygon points="355,452 369,452 366.5,470 357.5,470" class="lamp" />
+      <polygon points="353,452 362,444 371,452" class="wall" />
+      <circle cx="362" cy="442" r="1.6" class="wall" />
+
+      <!-- Leader lines from each label to the wall -->
+      <path
+        class="ln-thin leader"
+        d={[...floors.map((f) => f.y), 452].map((y) => `M0 ${y}H${y > 430 ? 26 : 14}`).join('')}
+      />
+    </svg>
+
+    <nav aria-label="Floors of this page" class="house-labels">
+      {
+        floors.map((f) => (
+          <a
+            href={`#${f.id}`}
+            class="floor-label"
+            data-f={f.n}
+            style={`top: ${pct(f.y)}; animation-timeline: --f${f.n}`}
+          >
+            <span>{f.label}</span>
+            <span class="sr-only">, {f.n === 0 ? 'ground floor' : `floor ${f.n}`}</span>
+            <span class="lift-button" aria-hidden="true">{f.n}</span>
+          </a>
+        ))
+      }
+      <a href="/photos/" class="floor-label" data-f="shop" style={`top: ${pct(452)}`}>
+        <span>Photos</span>
+        <span class="sr-only">, the shop on the ground floor</span>
+        <span class="lift-button lift-button-blank" aria-hidden="true"></span>
+      </a>
+    </nav>
+  </div>
+  <figcaption id="house-caption" class="label house-caption">
+    No. 16, front elevation. Each floor is a part of this page, top to bottom; the door is at the bottom, the
+    photos are in the shop.
+  </figcaption>
+</figure>
+
+<style is:inline set:html={linkCss}></style>
+
+<style is:global>
+  @property --on {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .house {
+    --label-w: 7.25rem;
+    --line: var(--color-ink);
+    margin: 0;
+  }
+
+  .house-frame {
+    position: relative;
+    padding-left: var(--label-w);
+  }
+
+  .house svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-din);
+  }
+
+  /* Line weights, as on a drawing: the outline heaviest, details lightest. */
+  .house .wall {
+    fill: var(--color-paper);
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .house .wall-outline {
+    stroke-width: 1.6;
+  }
+  .house .ln,
+  .house .ln-thin,
+  .house .ln-strong,
+  .house .ln-ground {
+    fill: none;
+    stroke: var(--line);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .house .ln {
+    stroke-width: 1;
+  }
+  .house .ln-thin {
+    stroke-width: 0.6;
+    stroke: var(--color-ink-3);
+  }
+  .house .ln-glazing {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 0.7;
+  }
+  .house .ln-strong {
+    stroke-width: 1.8;
+  }
+  .house .ln-ground {
+    stroke-width: 2;
+  }
+  .house .hit {
+    fill: transparent;
+    stroke: none;
+  }
+  .house .sign {
+    fill: var(--color-ink);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-anchor: middle;
+  }
+  .house .plate {
+    fill: var(--color-accent);
+  }
+  .house .plate-text {
+    fill: var(--color-paper);
+    font-size: 9px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  /* The glass takes the light. --on goes from 0 to 1 when the floor is hovered or on screen. */
+  .house .floor {
+    cursor: pointer;
+    transition: --on 0.35s var(--ease-soft);
+  }
+  .house .glass {
+    fill: var(--color-glass);
+    stroke: none;
+  }
+  /* By day the floor you're on is hatched in Berliner Blau; at night its lights come on instead. */
+  .house .hatch {
+    fill: url(#hatch);
+    stroke: none;
+    opacity: var(--on);
+  }
+  .house .hatch-line {
+    stroke: var(--color-accent);
+    stroke-width: 0.9;
+  }
+
+  .house .glow {
+    opacity: 0;
+  }
+  .house .lamp {
+    fill: var(--color-glass);
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    /* Night. A few flats are home, the shop window is lit, and so is the lamp. */
+    .house .glass {
+      fill: color-mix(in oklab, var(--color-lamp) calc(var(--on) * 100%), var(--color-glass));
+    }
+    .house .hatch {
+      display: none;
+    }
+    .house .glass.night {
+      fill: color-mix(in oklab, var(--color-lamp) max(70%, calc(var(--on) * 100%)), var(--color-glass));
+    }
+    .house .glow {
+      opacity: 1;
+    }
+    .house .lamp {
+      fill: var(--color-lamp);
+    }
+  }
+
+  /* Labels: right-aligned against the drawing, each with a lift button showing the floor. */
+  .house-labels {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--label-w);
+  }
+  .floor-label {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.55rem 0.2rem 0;
+    translate: 0 -50%;
+    font-family: var(--font-din);
+    font-size: 0.875rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: color-mix(in oklch, var(--color-accent) calc(var(--on) * 100%), var(--color-ink-2));
+    transition: --on 0.35s var(--ease-soft);
+  }
+  .floor-label:focus-visible {
+    outline-offset: 0;
+  }
+  .lift-button {
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-variant-numeric: lining-nums;
+    background: color-mix(in oklch, var(--color-wash) calc(var(--on) * 100%), transparent);
+  }
+  .lift-button-blank {
+    visibility: hidden;
+  }
+
+  .house-caption {
+    margin-top: 1rem;
+    padding-left: var(--label-w);
+    color: var(--color-ink-2);
+    font-size: 0.8125rem;
+    text-wrap: pretty;
+  }
+
+  /* While a section is on screen, its floor is lit. Each section names a view timeline (--f0 to --f5) and the page
+     shares them with timeline-scope, so the drawing can follow sections it doesn't contain. Longhands on purpose:
+     the minifier folds a shorthand plus animation-timeline into one declaration that Chrome rejects. */
+  @supports (animation-timeline: view()) {
+    .floor-section {
+      view-timeline-axis: block;
+      /* Shrink the viewport to a line 40% from the top: a floor is on while its section crosses that line. */
+      view-timeline-inset: 40% 59.5%;
+    }
+    .house .floor[data-f]:not([data-f='shop']),
+    .floor-label:not([data-f='shop']),
+    .lift-display span {
+      animation-name: floor-on;
+      animation-timing-function: linear;
+      animation-fill-mode: none;
+      animation-range: cover;
+    }
+  }
+
+  @keyframes floor-on {
+    from,
+    to {
+      --on: 1;
+    }
+  }
+
+  @media print {
+    .house {
+      display: none;
+    }
+  }
+</style>

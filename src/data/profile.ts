@@ -13,11 +13,14 @@ export const profile = {
   // For search results: third person, with the name, role, place and stack. Keep it under ~160 characters.
   seoDescription:
     'Sushant Nandwani, senior software engineer at Kleinanzeigen in Berlin. Builds AI-powered products end to end: Java and Spring Boot, LLMs, TypeScript and React.',
+  // The home page's opening line, also the feed and /llms.txt summary.
   description:
-    'Senior software engineer in Berlin. I build AI-powered products end to end: the systems underneath, the LLM layer, and the interface people actually touch.',
+    'Senior software engineer in Berlin. At Kleinanzeigen I architected and led Business Hub, the portal commercial sellers run their business on, and I work on the AI features and developer tooling behind it.',
 };
 
-/** Where I've lived and worked, from the CV. */
+/** Where I've lived and worked, from the CV, after growing up in Chandigarh. */
+export const hometown = 'Chandigarh';
+
 export const route = [
   { place: 'Kurukshetra', year: '2016', what: 'BTech' },
   { place: 'Bangalore', year: '2021', what: 'Capgemini' },

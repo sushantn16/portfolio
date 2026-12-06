@@ -1,20 +1,17 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Arrow from '../../components/Arrow.astro';
 import Footer from '../../components/Footer.astro';
 import TopBar from '../../components/TopBar.astro';
 import ExternalLinksInNewTab from '../../components/ExternalLinksInNewTab.astro';
 import { profile } from '../../data/profile';
 import ogImages from '../../data/og-images.json';
 import {
-  extraMonoWeights,
   getPosts,
   lastModified,
   postDate,
   readingTime,
   relatedPosts,
-  transitionName,
   type Post,
 } from '../../lib/writing';
 
@@ -50,63 +47,59 @@ const image = ogImages.includes(post.id) ? { src: `/og/${post.id}.png`, alt: pos
   article={{ published: post.data.date, modified: lastModified(post), headline: post.data.title }}
   noindex={post.data.draft}
   {image}
-  monoWeights={extraMonoWeights(post.body)}
 >
   <TopBar active="writing" />
-  <div class="mx-auto max-w-[70rem] px-[clamp(1.25rem,5vw,3.5rem)]">
-
-    <main id="main" class="mx-auto max-w-[42rem] pt-[clamp(3rem,9vw,6rem)] pb-24">
+  <div class="mx-auto max-w-[76rem] px-[clamp(1.25rem,5vw,3.5rem)]">
+    <main id="main" class="mx-auto max-w-[40rem] pt-[clamp(2.5rem,8vw,5.5rem)] pb-24">
       <article>
         <header>
-          <p class="font-mono text-[0.78rem] text-ink-3">
-            <time datetime={post.data.date.toISOString().slice(0, 10)}>{postDate.format(post.data.date)}</time>{' '}
-            · {readingTime(post.body)}
-            {post.data.draft && <span class="text-accent"> · draft</span>}
+          <p class="label text-ink-3">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{postDate.format(post.data.date)}</time>,{' '}
+            {readingTime(post.body)}
+            {post.data.draft && <span class="text-accent">, draft</span>}
           </p>
           <h1
-            class="mt-4 font-serif text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.98] tracking-[-0.025em] text-balance"
-            style={`view-transition-name: ${transitionName(post)}`}
+            class="mt-3 font-din text-[clamp(2rem,4.5vw,2.75rem)] leading-[1.1] font-bold tracking-[0.005em]"
           >
             {post.data.title}
           </h1>
-          <p class="mt-6 text-[clamp(1.15rem,2vw,1.35rem)] leading-normal text-pretty text-ink-2">{post.data.description}</p>
+          <p class="mt-4 text-[1.25rem] leading-normal text-pretty text-ink-2">{post.data.description}</p>
         </header>
 
-        <div class="prose mt-12 border-t border-rule pt-10">
+        <div class="prose mt-10 border-t border-rule pt-8">
           <ExternalLinksInNewTab><Content /></ExternalLinksInNewTab>
         </div>
 
-        <div class="mt-12 grid gap-1.5 font-mono text-[0.8rem] text-ink-3 print:hidden">
+        <p class="mt-12 text-ink-2 print:hidden">
           {
             post.data.linkedin && (
-              <p>
-                Also posted on{' '}
-                <a class="group link text-ink-2" href={post.data.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn <Arrow />
+              <>
+                Also on{' '}
+                <a class="link" href={post.data.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn<span class="sr-only"> (opens in a new tab)</span>
                 </a>
-              </p>
+                .{' '}
+              </>
             )
           }
-          <p>
-            Get the next one by feed:{' '}
-            <a class="group link text-ink-2" href="/rss.xml">RSS <Arrow internal /></a>
-          </p>
-        </div>
+          Thoughts on this? <a class="link text-ink" href={`mailto:${profile.email}`}>{profile.email}</a>. New posts come by{' '}
+          <a class="link" href="/rss.xml">RSS</a>.
+        </p>
       </article>
 
       {
         related.length > 0 && (
-          <section class="mt-16 border-t border-rule pt-8 print:hidden" aria-labelledby="related">
-            <h2 id="related" class="font-mono text-[0.75rem] text-ink-3">Related</h2>
-            <ul role="list" class="mt-1">
+          <section class="mt-14 border-t border-rule pt-6 print:hidden" aria-labelledby="related">
+            <h2 id="related" class="label text-ink-3">
+              Related
+            </h2>
+            <ul role="list" class="mt-4 grid gap-5">
               {related.map((p) => (
-                <li class="[&:last-child>a]:border-b-0">
-                  <a href={`/writing/${p.id}/`} class="group grid gap-0.5 border-b border-rule py-5">
-                    <span class="w-fit text-[1.15rem] font-medium tracking-[-0.012em] transition-colors group-hover:text-accent">
-                      {p.data.title}
-                    </span>
-                    <span class="text-ink-2">{p.data.description}</span>
+                <li>
+                  <a href={`/writing/${p.id}/`} class="font-bold text-ink hover:text-accent hover:underline">
+                    {p.data.title}
                   </a>
+                  <p class="mt-0.5 text-pretty text-ink-2">{p.data.description}</p>
                 </li>
               ))}
             </ul>
@@ -114,32 +107,24 @@ const image = ogImages.includes(post.id) ? { src: `/og/${post.id}.png`, alt: pos
         )
       }
 
-      <nav class="mt-16 grid gap-6 border-t border-rule pt-8 sm:grid-cols-2 print:hidden" aria-label="More writing">
+      <nav class="mt-14 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 print:hidden" aria-label="More writing">
         {
           older && (
             <a class="group block" href={`/writing/${older.id}/`}>
-              <span class="font-mono text-[0.75rem] text-ink-3">Older</span>
-              <span class="mt-1 block font-serif text-[1.6rem] leading-tight transition-colors group-hover:text-accent">
-                {older.data.title}
-              </span>
+              <span class="label text-ink-3">Older</span>
+              <span class="mt-1 block font-bold text-pretty group-hover:text-accent">{older.data.title}</span>
             </a>
           )
         }
         {
           newer && (
             <a class="group block sm:col-start-2 sm:text-right" href={`/writing/${newer.id}/`}>
-              <span class="font-mono text-[0.75rem] text-ink-3">Newer</span>
-              <span class="mt-1 block font-serif text-[1.6rem] leading-tight transition-colors group-hover:text-accent">
-                {newer.data.title}
-              </span>
+              <span class="label text-ink-3">Newer</span>
+              <span class="mt-1 block font-bold text-pretty group-hover:text-accent">{newer.data.title}</span>
             </a>
           )
         }
       </nav>
-
-      <p class="mt-16 text-ink-2 print:hidden">
-        Thoughts on this? <a class="link text-ink" href={`mailto:${profile.email}`}>{profile.email}</a>
-      </p>
     </main>
 
     <Footer />

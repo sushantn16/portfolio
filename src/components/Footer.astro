@@ -5,11 +5,11 @@ const updated = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric
 ---
 
 <footer
-  class="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-rule pt-8 pb-12 font-mono text-[0.72rem] leading-relaxed text-ink-3 print:hidden"
+  class="label flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-rule pt-6 pb-[max(4rem,env(safe-area-inset-bottom))] text-[0.8125rem] text-ink-3 print:hidden"
 >
-  <span>© {new Date().getFullYear()} {profile.name}</span>
-  <span>Set in Instrument Serif, Geist and Geist Mono. Built with Astro and Tailwind, no client-side JavaScript.</span>
+  <span>© {new Date().getFullYear()} {profile.name}, Berlin</span>
+  <span>No JavaScript. The house is an SVG drawing; the floors light up with CSS.</span>
   <span>
-    Updated {updated} · <a class="link" href="/rss.xml">RSS</a>
+    Updated {updated}. <a class="link" href="/rss.xml">RSS</a>
   </span>
 </footer>

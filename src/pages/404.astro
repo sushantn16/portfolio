@@ -1,13 +1,69 @@
 ---
 import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
 import TopBar from '../components/TopBar.astro';
+
+// A Baulücke: the gap in a Berlin street where a house used to be. On drawings, what's gone is drawn dashed.
+const win = (cx: number, y: number) => `M${cx - 13} ${y}h26v40h-26zM${cx - 13} ${y + 12}h26M${cx} ${y + 12}v28`;
+const left = [42, 98].flatMap((cx) => [74, 134, 194].map((y) => win(cx, y))).join('');
+const right = [382, 438].flatMap((cx) => [94, 154, 214].map((y) => win(cx, y))).join('');
+const ghostWindows = [180, 240, 300].flatMap((cx) => [110, 170].map((y) => win(cx, y))).join('');
 ---
 
 <Base title="Not found · Sushant Nandwani" noindex>
   <TopBar />
-  <main id="main" class="mx-auto max-w-[70rem] px-[clamp(1.25rem,5vw,3.5rem)] py-[clamp(6rem,18vw,12rem)]">
-    <h1 class="font-serif text-headline">Nothing <span class="text-accent">here.</span></h1>
-    <p class="mt-7 text-ink-2">That page doesn't exist, or it moved.</p>
-    <a class="link mt-1.5 inline-block text-[clamp(1.25rem,3.2vw,2rem)]" href="/">Back to the start</a>
-  </main>
+  <div class="mx-auto max-w-[76rem] px-[clamp(1.25rem,5vw,3.5rem)]">
+    <main id="main" class="mx-auto max-w-[40rem] pt-[clamp(2.5rem,8vw,5.5rem)] pb-24">
+      <figure class="gap-lot" aria-hidden="true">
+        <svg viewBox="0 0 480 290">
+          <path class="solid" d="M0 40H130V270M480 70H350V270" />
+          <path class="detail" d={left + right} />
+          <path class="ghost" d={`M130 90L240 46L350 90V270M130 90V270M130 150H350M130 210H350${ghostWindows}`} />
+          <path class="ground" d="M0 270H480" />
+          <path class="detail" d="M170 270q2 -9 4 0M176 270q3 -12 5 0M290 270q2 -8 4 0M297 270q2 -11 4 0M232 270q2 -7 3 0" />
+        </svg>
+      </figure>
+      <h1 class="font-din mt-10 text-[clamp(2rem,4.5vw,2.75rem)] leading-[1.1] font-bold">Nothing was built here</h1>
+      <p class="mt-4 text-[1.25rem] leading-normal text-pretty text-ink-2">
+        Berlin calls a gap like this a Baulücke. The page you wanted doesn't exist, or it moved. <a
+          class="link text-ink"
+          href="/">Back to No. 16<span class="sr-only">, the home page</span></a
+        >, or try the <a class="link text-ink" href="/writing/">writing</a>.
+      </p>
+    </main>
+    <Footer />
+  </div>
 </Base>
+
+<style>
+  .gap-lot {
+    margin: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .solid {
+    stroke: var(--color-ink);
+    stroke-width: 1.6;
+  }
+  .detail {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+  }
+  .ghost {
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+  }
+  .ground {
+    stroke: var(--color-ink);
+    stroke-width: 2;
+  }
+</style>
