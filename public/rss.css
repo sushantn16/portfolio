@@ -1,19 +1,19 @@
 /* Styles /rss.xml when it's opened in a browser. Feed readers never load this.
-   Colours mirror src/styles/global.css. The site's fonts have hashed file names,
-   so this falls back to system faces with a similar feel. */
+   Colours mirror src/styles/global.css. The site's D-DIN files have hashed names, so labels use the DIN
+   that ships with the system where there is one (DIN Alternate on Apple, Bahnschrift on Windows). */
 
 @namespace h url(http://www.w3.org/1999/xhtml);
 @namespace atom url(http://www.w3.org/2005/Atom);
 
 rss {
-  --paper: light-dark(oklch(97.6% 0.006 85), oklch(17.5% 0.005 75));
-  --ink: light-dark(oklch(21% 0.012 70), oklch(94% 0.008 85));
-  --ink-2: light-dark(oklch(42% 0.012 70), oklch(76% 0.01 85));
-  --ink-3: light-dark(oklch(52% 0.01 70), oklch(63% 0.01 85));
-  --rule: light-dark(oklch(89% 0.008 85), oklch(28% 0.006 85));
-  --accent: light-dark(oklch(52% 0.165 38), oklch(75% 0.13 50));
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --paper: light-dark(oklch(99.2% 0.002 250), oklch(19% 0.03 260));
+  --ink: light-dark(oklch(21% 0.015 258), oklch(94% 0.01 250));
+  --ink-2: light-dark(oklch(38% 0.015 258), oklch(82% 0.015 250));
+  --ink-3: light-dark(oklch(46% 0.015 258), oklch(73% 0.02 250));
+  --rule: light-dark(oklch(89% 0.008 258), oklch(31% 0.03 260));
+  --accent: light-dark(oklch(40% 0.11 256), oklch(80% 0.085 245));
+  --serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  --din: 'DIN Alternate', Bahnschrift, 'Arial Narrow', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   color-scheme: light dark;
@@ -23,7 +23,7 @@ rss {
   padding: clamp(3rem, 10vw, 7rem) clamp(1.25rem, 5vw, 3.5rem) 6rem;
   background: var(--paper);
   color: var(--ink);
-  font: 17px/1.6 var(--sans);
+  font: 17px/1.6 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,14 +59,15 @@ h|p {
 h|p.eyebrow,
 h|p.date,
 h|p.links {
-  font: 0.8rem/1.6 var(--mono);
+  font: 0.875rem/1.6 var(--din);
+  letter-spacing: 0.02em;
   color: var(--ink-3);
 }
 
 h|h1 {
   margin: 0.75rem 0 1.25rem;
-  font: 400 clamp(2.4rem, 7vw, 3.75rem) / 1 var(--serif);
-  letter-spacing: -0.02em;
+  font: 700 clamp(2rem, 6vw, 3rem) / 1.05 var(--din);
+  letter-spacing: 0.005em;
 }
 
 h|p.lede {
@@ -78,7 +79,7 @@ h|code {
   margin: 0.75rem 0 1.5rem;
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--rule);
-  border-radius: 0.4rem;
+  border-radius: 0.25rem;
   font: 0.85rem var(--mono);
   color: var(--ink);
   user-select: all;
@@ -86,12 +87,12 @@ h|code {
 
 h|a {
   color: inherit;
-  text-decoration: underline 1px var(--rule);
-  text-underline-offset: 0.24em;
+  text-decoration: underline 1px color-mix(in oklch, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
 }
 
 h|a:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-color: currentColor;
   color: var(--accent);
 }
 
@@ -104,8 +105,7 @@ item {
 item > title {
   display: block;
   margin-top: 0.25rem;
-  font: 400 1.9rem/1.15 var(--serif);
-  letter-spacing: -0.015em;
+  font: 700 1.25rem/1.3 var(--serif);
 }
 
 item > description {
@@ -117,6 +117,7 @@ item > description {
 h|a.read {
   display: inline-block;
   margin-top: 0.75rem;
-  font: 0.8rem var(--mono);
+  font: 0.875rem var(--din);
+  letter-spacing: 0.02em;
   color: var(--ink-2);
 }

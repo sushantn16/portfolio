@@ -1,301 +1,401 @@
 ---
 import Base from '../layouts/Base.astro';
-import Section from '../components/Section.astro';
-import Arrow from '../components/Arrow.astro';
+import Floor from '../components/Floor.astro';
 import Footer from '../components/Footer.astro';
+import House from '../components/House.astro';
 import TopBar from '../components/TopBar.astro';
-import { about, beliefs, education, interests, languages, profile, projects, route, skills, work } from '../data/profile';
-import { getPosts, postDate, transitionName } from '../lib/writing';
+import NewTab from '../components/NewTab.astro';
+import { floor, floors } from '../data/house';
+import { about, education, hometown, interests, languages, profile, projects, skills, work } from '../data/profile';
+import { getPosts, postDate } from '../lib/writing';
 
 const posts = await getPosts();
-const postTitle = (id: string) => posts.find((p) => p.id === id)?.data.title;
 
-const years = (start: string, end: string) => (start === end ? start : `${start} – ${end}`);
+const years = (start: string, end: string) => (start === end ? start : `${start}–${end}`);
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 // Links into iamsushant.dev itself (like /photos/) stay in the same tab, as root-relative paths, so the
 // browser treats them as same-site navigations and runs the page transition.
 const local = (href: string) => (href.startsWith(profile.url) ? href.slice(profile.url.length) || '/' : null);
 
-let n = 0;
-const next = () => String(++n).padStart(2, '0');
-
-const mono = 'font-mono text-[0.78rem] text-ink-3';
-const rowGrid =
-  'grid gap-1.5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6 print:grid-cols-[6.5rem_minmax(0,1fr)] print:gap-4';
+// Dates and other small facts hang in a narrow left column, like the margin notes on a CV.
+const row = 'grid gap-x-6 gap-y-1 sm:grid-cols-[6.5rem_minmax(0,1fr)] print:grid-cols-[6rem_minmax(0,1fr)] print:gap-x-4';
+const margin = 'label pt-[0.2rem] text-ink-3';
 ---
 
 <Base profilePage>
-  <div aria-hidden="true" class="progress fixed inset-x-0 top-0 z-20 h-0.5 bg-accent print:hidden"></div>
   <TopBar active="about" />
-  <div class="mx-auto max-w-[70rem] px-[clamp(1.25rem,5vw,3.5rem)]">
+
+  <!-- timeline-scope shares the sections' view timelines with the drawing, so floors can light up as you read. -->
+  <div
+    class="mx-auto grid max-w-[76rem] gap-x-[clamp(3rem,6vw,6rem)] px-[clamp(1.25rem,5vw,3.5rem)] [timeline-scope:--f0,--f1,--f2,--f3,--f4,--f5] lg:grid-cols-[minmax(0,27rem)_minmax(0,40rem)]"
+  >
     <!-- The h1 carries the full name: it's the strongest on-page signal for searches on it. -->
-    <header class="pt-[clamp(4rem,12vw,9.5rem)] pb-[clamp(3.5rem,9vw,6.5rem)] print:p-0 print:pb-5">
-      <p class="hidden font-serif text-[30pt] leading-none print:mb-3 print:block">{profile.name}</p>
-      <p class="flex items-start gap-2.5 font-mono text-[0.8rem] text-ink-2">
-        <span class="mt-[0.5em] size-[0.45rem] shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-        {profile.role} at {profile.company} · {profile.location}
-      </p>
-      <h1
-        class="mt-7 max-w-[15em] font-serif text-statement text-balance print:mt-2 print:max-w-none print:text-[15pt] [&_em]:text-accent [&_em]:not-italic"
-      >
-        I'm Sushant Nandwani. I build AI-powered products end to end: <em>the systems underneath</em>, the <em>LLM layer</em>,
-        and the <em>interface</em> people actually touch.
+    <header class="pt-10 pb-12 lg:col-start-2 lg:pt-[clamp(2.5rem,8vw,5.5rem)] print:p-0 print:pb-4">
+      <h1 class="font-din text-[clamp(2rem,5vw,3rem)] leading-[1.05] font-bold tracking-[0.005em] print:text-[24pt]">
+        {profile.name}
       </h1>
-      <nav
-        aria-label="Elsewhere"
-        class="mt-11 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[0.85rem] print:hidden"
-      >
-        <a class="group link" href={`mailto:${profile.email}`}>Email <Arrow newTab={false} /></a>
-        <a class="group link" href={profile.linkedin} {...external}>LinkedIn <Arrow /></a>
-        <a class="group link" href={profile.github} {...external}>GitHub <Arrow /></a>
-        <a class="group link" href="/writing/">Writing <Arrow internal /></a>
-        <a class="group link" href="/ai-setup/">AI setup <Arrow internal /></a>
-      </nav>
-      <p class="hidden font-mono text-[8.5pt] text-ink-2 print:mt-3 print:block">
+      <p class="mt-5 text-[1.125rem] leading-normal text-pretty sm:text-[1.25rem] print:mt-2 print:text-[11pt]">
+        {profile.description}
+      </p>
+      <p class="mt-4 text-pretty text-ink-2 print:hidden">
+        I grew up in {hometown}, the city Le Corbusier planned, and I still photograph buildings wherever I go. So this site is one. Every
+        floor is a part of the page. Write to me at <a class="link text-ink" href={`mailto:${profile.email}`}>{profile.email}</a>, or find me
+        on <a class="link text-ink" href={profile.linkedin} {...external}>LinkedIn<NewTab /></a> and <a
+          class="link text-ink"
+          href={profile.github}
+          {...external}>GitHub<NewTab /></a
+        >.
+      </p>
+      <p class="label mt-3 hidden text-ink-2 print:block">
         {
           [profile.email, profile.linkedin, profile.github, profile.url]
             .map((u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
-            .join('  ·  ')
+            .join(', ')
         }
       </p>
     </header>
 
-    <main id="main">
-      <Section id="about" index={next()} title="About">
-        <div class="grid max-w-[38rem] gap-4 text-[1.1rem] leading-relaxed text-pretty text-ink-2 print:max-w-none print:gap-2">
-          {
-            about.map((paragraph, i) => (
-              <p class={i === 0 ? 'text-[clamp(1.2rem,2vw,1.4rem)] leading-normal tracking-[-0.01em] text-ink print:text-[1.2rem]' : ''}>
-                {paragraph}
-              </p>
-            ))
-          }
-        </div>
-        <ol class="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-2 font-mono text-[0.78rem] print:hidden" aria-label="Where I've been">
-          {
-            route.map((stop, i) => (
-              <li class="flex items-baseline gap-3">
-                {i > 0 && <span class="text-ink-3" aria-hidden="true">→</span>}
-                <span>
-                  <span class={i === route.length - 1 ? 'text-accent' : 'text-ink-2'}>{stop.place}</span>
-                  <span class="text-ink-3"> {stop.year} · {stop.what}</span>
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-      </Section>
+    <div class="order-first pt-8 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:pt-[clamp(2.5rem,8vw,5.5rem)] lg:pb-14 print:hidden">
+      <div class="max-w-[27rem] lg:sticky lg:top-8">
+        <House />
+      </div>
+    </div>
 
-      <Section id="writing" index={next()} title="Writing" screenOnly>
-        <ul role="list">
+    <main id="main" class="lg:col-start-2">
+      <Floor floor={floor('about')}>
+        <div class="grid gap-4 text-pretty print:gap-2">
+          {about.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="text-ink-2 print:hidden">
+            Before Berlin: school in {hometown}, a BTech at Kurukshetra University, my first job at Capgemini in Bangalore, then an MSc
+            in Koblenz.
+          </p>
+        </div>
+      </Floor>
+
+      <Floor floor={floor('writing')} screenOnly>
+        <ul role="list" class="grid gap-6">
           {
-            posts.slice(0, 3).map((post) => (
-              <li>
-                <a
-                  href={`/writing/${post.id}/`}
-                  class="group grid gap-x-6 gap-y-1 border-b border-rule py-5 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:items-baseline"
-                >
-                  <time class={mono} datetime={post.data.date.toISOString().slice(0, 10)}>
-                    {postDate.format(post.data.date)}
-                  </time>
-                  <span class="grid gap-0.5">
-                    <span
-                      class="w-fit text-[1.15rem] font-medium tracking-[-0.012em] transition-colors group-hover:text-accent"
-                      style={`view-transition-name: ${transitionName(post)}`}
-                    >
-                      {post.data.title}
-                    </span>
-                    <span class="text-ink-2">{post.data.description}</span>
-                  </span>
-                  <span class={mono}>
-                    {post.data.draft ? 'Draft' : 'Read'} <Arrow internal />
-                  </span>
-                </a>
+            posts.slice(0, 4).map((post) => (
+              <li class={row}>
+                <time class={margin} datetime={post.data.date.toISOString().slice(0, 10)}>
+                  {postDate.format(post.data.date)}
+                </time>
+                <div>
+                  <a href={`/writing/${post.id}/`} class="font-bold text-ink hover:text-accent hover:underline">
+                    {post.data.title}
+                  </a>
+                  <p class="mt-0.5 text-pretty text-ink-2">{post.data.description}</p>
+                </div>
               </li>
             ))
           }
         </ul>
-        <p class="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-2 font-mono text-[0.78rem] text-ink-3">
-          <a class="group link text-ink-2" href="/writing/">All writing <Arrow internal /></a>
-          <span>New posts by feed: <a class="group link text-ink-2" href="/rss.xml">RSS <Arrow internal /></a></span>
+        <p class="mt-7 text-ink-2 sm:pl-[7.75rem]">
+          <a class="link text-ink" href="/writing/">All {posts.length} posts</a>, also by <a class="link text-ink" href="/rss.xml">RSS</a>.
+          How I use AI day to day is on <a class="link text-ink" href="/ai-setup/">my AI setup</a> page.
         </p>
-      </Section>
+      </Floor>
 
-      <Section id="experience" index={next()} title="Experience">
-        <ol class="grid gap-14 print:gap-5" role="list">
+      <Floor floor={floor('experience')}>
+        <ol class="grid gap-10 print:gap-4" role="list">
           {
             work.map((job) => (
-              <li class={rowGrid}>
-                <span class={`${mono} leading-[1.9] tabular-nums`}>{years(job.start, job.end)}</span>
+              <li class={row}>
+                <span class={margin}>{years(job.start, job.end)}</span>
                 <div>
-                  <h3 class="text-[1.15rem] leading-snug font-[520] tracking-[-0.012em]">
-                    {job.role} <span class="font-normal text-ink-3">at</span> {job.company}
+                  <h3 class="font-bold">
+                    {job.role}, {job.company}
                   </h3>
-                  <p class="text-[0.9rem] text-ink-3">
+                  <p class="label text-ink-3">
                     {job.place}
-                    {job.previously && <> · previously {job.previously}</>}
+                    {job.previously && <>, previously {job.previously}</>}
                   </p>
-                  <ul class="mt-4 grid max-w-[38rem] gap-2 text-ink-2 print:mt-1.5 print:max-w-none print:gap-0.5" role="list">
+                  <ul class="mt-3 grid list-disc gap-1.5 pl-5 text-pretty marker:text-ink-3 print:mt-1 print:gap-0.5" role="list">
                     {job.highlights.map((h) => (
-                      <li class="relative pl-5 text-pretty before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-ink-3">
-                        {h}
-                      </li>
+                      <li>{h}</li>
                     ))}
                   </ul>
-                  <ul class="mt-5 flex flex-wrap gap-1.5 print:hidden" role="list">
-                    {job.stack.map((tech) => (
-                      <li class="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[0.72rem] text-ink-2">{tech}</li>
-                    ))}
-                  </ul>
+                  <p class="label mt-3 text-ink-3 print:hidden">{job.stack.join(', ')}</p>
                 </div>
               </li>
             ))
           }
         </ol>
 
-        <h3 class="mt-16 border-t border-dashed border-rule pt-8 font-mono text-xs tracking-wider text-ink-3 uppercase print:mt-5 print:pt-3">
-          Education
-        </h3>
-        <ul class="mt-4 grid gap-2.5 text-ink-2" role="list">
+        <h3 class="mt-12 font-bold print:mt-4">Education</h3>
+        <ul class="mt-3 grid gap-2" role="list">
           {
             education.map((e) => (
-              <li class={rowGrid}>
-                <span class={`${mono} leading-[1.9]`}>{e.year}</span>
+              <li class={row}>
+                <span class={margin}>{e.year}</span>
                 <span>
-                  {e.degree} <span class="text-ink-3">at</span> {e.school}
+                  {e.degree}, {e.school}
                 </span>
               </li>
             ))
           }
         </ul>
-      </Section>
 
-      <Section id="skills" index={next()} title="Skills">
-        <dl class="grid gap-7">
+        <h3 class="mt-12 font-bold print:mt-4">Skills</h3>
+        <dl class="mt-3 grid gap-3">
           {
             [...skills, { group: 'Languages', items: languages }].map((s) => (
-              <div class={rowGrid}>
-                <dt class={`${mono} leading-[1.9]`}>{s.group}</dt>
-                <dd class="max-w-[38rem] leading-relaxed text-ink-2">{s.items.join(' · ')}</dd>
+              <div class={row}>
+                <dt class={margin}>{s.group}</dt>
+                <dd class="text-pretty text-ink-2">{s.items.join(', ')}</dd>
               </div>
             ))
           }
         </dl>
-      </Section>
+      </Floor>
 
-      <Section id="projects" index={next()} title="Projects">
-        <ul role="list">
+      <Floor floor={floor('projects')}>
+        <ul role="list" class="grid gap-8 print:gap-3">
           {
-            projects.map((project) => (
-              <li class="group relative isolate grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-8 gap-y-2.5 border-b border-rule py-8 first:pt-1 before:absolute before:inset-y-0 before:-inset-x-5 before:-z-10 before:rounded-2xl before:bg-accent/6 before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 print:py-2.5">
-                <h3 class="font-serif text-project print:text-[14pt]">
-                  <a
-                    href={local(project.href) ?? project.href}
-                    {...(local(project.href) ? {} : external)}
-                    class="transition-colors group-hover:text-accent after:absolute after:inset-0 after:content-['']"
-                  >
-                    {project.name}
-                    {!local(project.href) && <span class="sr-only"> (opens in a new tab)</span>}
-                  </a>
-                </h3>
-                <span class={mono}>{project.year}</span>
-                <p class="col-span-full max-w-[38rem] text-pretty text-ink-2">{project.summary}</p>
-                <div class={`${mono} col-span-full mt-1 flex flex-wrap justify-between gap-x-6 gap-y-2`}>
-                  <span>{project.stack.join(' · ')}</span>
-                  {project.source && (
-                    <a class="group/source link relative z-10 text-ink-2" href={project.source} {...external}>
-                      Source{' '}
-                      <span
-                        aria-hidden="true"
-                        class="inline-block transition-transform duration-300 ease-soft group-hover/source:translate-x-[0.12em] group-hover/source:-translate-y-[0.12em]"
-                      >
-                        ↗
-                      </span>
-                      <span class="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </Section>
-
-      <Section id="beliefs" index={next()} title="What I believe" screenOnly>
-        <ol class="grid gap-9" role="list">
-          {
-            beliefs.map((belief) => (
-              <li>
-                <blockquote class="max-w-[40rem] font-serif text-[clamp(1.6rem,3.2vw,2.3rem)] leading-[1.12] tracking-[-0.015em] text-balance">
-                  {belief.text}
-                </blockquote>
-                <p class="mt-2.5 font-mono text-[0.75rem] text-ink-3">
-                  {belief.credit && <>Borrowed from {belief.credit} · </>}
-                  <a class="group link" href={`/writing/${belief.post}/`}>
-                    From “{postTitle(belief.post)}” <Arrow internal />
-                  </a>
-                </p>
-              </li>
-            ))
-          }
-        </ol>
-      </Section>
-
-      <Section id="outside-work" index={next()} title="Outside work">
-        <ul class="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3" role="list">
-          {
-            interests.map((interest) => {
-              const href = interest.link && (local(interest.link.href) ?? interest.link.href);
-              const isExternal = href?.startsWith('http');
+            projects.map((project) => {
+              const href = local(project.href) ?? project.href;
+              const isLocal = Boolean(local(project.href));
               return (
-                <li class="border-t border-rule pt-5">
-                  <h3
-                    class="w-fit font-serif text-[1.75rem] leading-tight"
-                    style={href === '/photos/' ? 'view-transition-name: photos-heading' : undefined}
-                  >
-                    {interest.title}
-                  </h3>
-                  <p class="mt-2 max-w-[30rem] text-pretty text-ink-2">{interest.body}</p>
-                  {interest.link && (
-                    <a
-                      class="group link mt-4 inline-block font-mono text-[0.8rem] text-ink-2 print:hidden"
-                      href={href}
-                      {...(isExternal ? external : {})}
-                    >
-                      {interest.link.label} <Arrow internal={!isExternal} />
-                    </a>
-                  )}
+                <li class={row}>
+                  <span class={margin}>{project.year}</span>
+                  <div>
+                    <h3 class="font-bold">
+                      <a class="link" href={href} {...(isLocal ? {} : external)}>
+                        {project.name}
+                        {!isLocal && <NewTab />}
+                      </a>
+                    </h3>
+                    <p class="mt-0.5 text-pretty text-ink-2">{project.summary}</p>
+                    <p class="label mt-2 text-ink-3">
+                      {project.stack.join(', ')}
+                      {project.source && (
+                        <span class="print:hidden">
+                          {'. '}
+                          <a class="link" href={project.source} {...external}>
+                            Source<NewTab />
+                          </a>
+                        </span>
+                      )}
+                    </p>
+                  </div>
                 </li>
               );
             })
           }
         </ul>
-      </Section>
+      </Floor>
 
-      <section aria-labelledby="contact-title" class="reveal border-t border-rule py-[clamp(5rem,14vw,10rem)] print:hidden">
-        <h2 id="contact-title" class="font-serif text-headline">
-          Say <span class="text-accent">hello.</span>
-        </h2>
-        <p class="mt-7 text-ink-2">Email is the quickest way to reach me.</p>
-        <a
-          class="mt-1.5 inline-block text-[clamp(1.25rem,3.2vw,2rem)] tracking-[-0.015em] underline decoration-accent decoration-2 underline-offset-[0.2em] transition-colors hover:text-accent"
-          href={`mailto:${profile.email}`}
-        >
-          {profile.email}
-        </a>
-        <div class="mt-16 grid gap-2 font-mono text-[0.8rem] text-ink-3">
-          <p>
-            Prefer a terminal?
-            <code class="ml-1 rounded-md border border-rule px-2 py-1 text-ink-2 select-all">curl iamsushant.dev/cv.txt</code>
-          </p>
-          <p>Need a CV? Print this page and it turns into one.</p>
-          <p>
-            Asking an AI about me? Point it at <a class="link text-ink-2" href="/llms.txt">iamsushant.dev/llms.txt</a>.
-          </p>
+      <Floor floor={floor('outside-work')}>
+        <div class="grid gap-6">
+          {
+            interests.map((interest) => {
+              const href = interest.link && (local(interest.link.href) ?? interest.link.href);
+              const isExternal = href?.startsWith('http');
+              return (
+                <div class={row}>
+                  <h3 class={`${margin} w-fit`}>{interest.title}</h3>
+                  <p class="text-pretty">
+                    {interest.body}{' '}
+                    {interest.link && (
+                      <a class="link text-ink-2 print:hidden" href={href} {...(isExternal ? external : {})}>
+                        {interest.link.label}.{isExternal && <NewTab />}
+                      </a>
+                    )}
+                  </p>
+                </div>
+              );
+            })
+          }
         </div>
-      </section>
+      </Floor>
+
+      <Floor floor={floor('contact')} screenOnly last>
+        <p class="text-pretty">Email is the quickest way to reach me. Ring any bell.</p>
+
+        <!-- The intercom by the front door: a speaker grille, then a name strip and a bell for each way in.
+             Each row is a link; pressing it pushes the bell in. -->
+        <div class="intercom mt-6">
+          <span class="grille" aria-hidden="true"></span>
+          <ul class="bell-panel" role="list" aria-label="Ways to reach me">
+          <li>
+            <a href={`mailto:${profile.email}`}>
+              <span class="nameplate">Email <span>{profile.email}</span></span><span class="bell" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.linkedin} {...external}>
+              <span class="nameplate">LinkedIn <span>sushantnandwani</span><NewTab /></span><span class="bell" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href={profile.github} {...external}>
+              <span class="nameplate">GitHub <span>sushantn16</span><NewTab /></span><span class="bell" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="/rss.xml">
+              <span class="nameplate">New posts <span>rss.xml</span></span><span class="bell" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="/cv.txt">
+              <span class="nameplate">CV, plain text <span>curl iamsushant.dev/cv.txt</span></span><span class="bell" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="/llms.txt">
+              <span class="nameplate">For AI assistants <span>llms.txt</span></span><span class="bell" aria-hidden="true"></span>
+            </a>
+          </li>
+          </ul>
+        </div>
+        <p class="mt-5 text-ink-2">Need a CV on paper? Print this page and it turns into one.</p>
+      </Floor>
     </main>
 
+    <!-- On a phone the house scrolls away, so a small lift display keeps showing which floor you're on. -->
+    <p class="lift-display print:hidden" aria-hidden="true">
+      {
+        floors.map((f) => (
+          <span style={`animation-timeline: --f${f.n}`}>
+            <b>{f.n}</b> {f.label}
+          </span>
+        ))
+      }
+    </p>
+  </div>
+
+  <div class="mx-auto max-w-[76rem] px-[clamp(1.25rem,5vw,3.5rem)] max-lg:pb-14">
     <Footer />
   </div>
 </Base>
+
+<style is:global>
+  /* The intercom plate: brushed steel, four screws, a speaker grille, name strips with a bell beside each. */
+  .intercom {
+    --steel: color-mix(in oklch, var(--color-ink) 9%, var(--color-paper));
+    --screw: radial-gradient(circle, var(--color-ink-3) 0 1.6px, color-mix(in oklch, var(--color-ink) 22%, var(--steel)) 2px 3.5px, transparent 4px);
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    width: min(100%, 26rem);
+    padding: 1.4rem 1.25rem 1.25rem;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 30%, var(--steel));
+    border-radius: 0.4rem;
+    background:
+      var(--screw) 0.35rem 0.35rem / 0.6rem 0.6rem no-repeat,
+      var(--screw) calc(100% - 0.35rem) 0.35rem / 0.6rem 0.6rem no-repeat,
+      var(--screw) 0.35rem calc(100% - 0.35rem) / 0.6rem 0.6rem no-repeat,
+      var(--screw) calc(100% - 0.35rem) calc(100% - 0.35rem) / 0.6rem 0.6rem no-repeat,
+      var(--steel);
+  }
+  .grille {
+    width: 5.5rem;
+    height: 1.9rem;
+    border-radius: 0.3rem;
+    background: repeating-linear-gradient(to bottom, color-mix(in oklch, var(--color-ink) 55%, var(--steel)) 0 2px, transparent 2px 5px);
+  }
+  .bell-panel {
+    display: grid;
+    gap: 0.45rem;
+    width: 100%;
+  }
+  .bell-panel a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nameplate {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.55rem;
+    min-width: 0;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 25%, var(--steel));
+    border-radius: 0.15rem;
+    background: var(--color-paper);
+    box-shadow: inset 0 1px 0 color-mix(in oklch, var(--color-ink) 12%, transparent);
+    font-family: var(--font-din);
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+  }
+  .nameplate > span:not(.sr-only) {
+    color: var(--color-ink-2);
+    overflow-wrap: anywhere;
+  }
+  .bell {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 45%, var(--steel));
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, var(--color-paper) 0 30%, color-mix(in oklch, var(--color-ink) 14%, var(--color-paper)) 75%);
+    box-shadow:
+      0 0 0 3px color-mix(in oklch, var(--color-ink) 14%, var(--steel)),
+      0 2px 0 3px color-mix(in oklch, var(--color-ink) 28%, var(--steel));
+    transition:
+      translate 0.08s,
+      box-shadow 0.08s;
+  }
+  .bell-panel a:hover .nameplate,
+  .bell-panel a:focus-visible .nameplate {
+    border-color: var(--color-accent);
+  }
+  .bell-panel a:active .bell {
+    translate: 0 1.5px;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-ink) 14%, var(--steel));
+  }
+
+  /* The lift display on phones: one span per floor, each shown while its section is on screen. */
+  .lift-display {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: grid;
+    /* It only shows where you are; taps go through to whatever is underneath. */
+    pointer-events: none;
+  }
+  .lift-display span {
+    grid-area: 1 / 1;
+    justify-self: end;
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.2rem;
+    background: oklch(18% 0.02 260);
+    font-family: var(--font-din);
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+    color: oklch(85% 0.01 250);
+    box-shadow: 0 0 0 1px oklch(40% 0.02 260);
+    opacity: var(--on);
+    translate: 0 calc((1 - var(--on)) * 0.4rem);
+  }
+  .lift-display b {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-lamp);
+    font-variant-numeric: lining-nums;
+  }
+  @supports not (animation-timeline: view()) {
+    .lift-display {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    .lift-display {
+      display: none;
+    }
+  }
+  /* Unlayered, so Tailwind's print:hidden can't override display: say it here. */
+  @media print {
+    .lift-display {
+      display: none;
+    }
+  }
+</style>

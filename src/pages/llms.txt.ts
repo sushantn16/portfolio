@@ -1,7 +1,7 @@
 // /llms.txt (llmstxt.org): a Markdown summary for AI assistants and agents, built from
 // the same data as the page so the two can't disagree.
 import type { APIRoute } from 'astro';
-import { about, beliefs, education, interests, languages, profile, projects, skills, work } from '../data/profile';
+import { about, beliefs, education, hometown, interests, languages, profile, projects, skills, work } from '../data/profile';
 import { getPosts } from '../lib/writing';
 
 const years = (start: string, end: string) => (start === end ? start : `${start} – ${end}`);
@@ -13,6 +13,8 @@ export const GET: APIRoute = async () => {
     `# ${profile.name}`,
     '',
     `> ${profile.description}`,
+    '',
+    `Grew up in ${hometown}, India, the city Le Corbusier planned; studied in Kurukshetra and Koblenz; lives in ${profile.location}. Also photographs buildings and streets.`,
     '',
     ...about.flatMap((p) => [p, '']),
     `This summary is generated from the same data as ${profile.url} and is current as of ${asOf}.`,
@@ -36,6 +38,7 @@ export const GET: APIRoute = async () => {
   for (const p of projects) md.push(`- [${p.name}](${p.href}) (${p.year}): ${p.summary}`);
 
   md.push('', '## Writing', '');
+  md.push(`- [My AI setup](${new URL('/ai-setup/', profile.url)}): how I use AI across the whole loop, from understanding a problem to measuring what happened for real users. A living page, updated as the setup changes.`);
   for (const p of posts) {
     const url = new URL(`/writing/${p.id}/`, profile.url);
     md.push(`- [${p.data.title}](${url}) (${p.data.date.toISOString().slice(0, 10)}): ${p.data.description}`);

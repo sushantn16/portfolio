@@ -58,7 +58,7 @@ export const GET: APIRoute = () => {
   out.push(heading('Education'));
   for (const e of education) out.push(`${e.year.padEnd(13)}${e.degree}, ${e.school}`);
 
-  out.push('', '--', `Generated from the same data as ${bare(profile.url)}.`, `Say hello: ${profile.email}`, '');
+  out.push('', '--', `Generated from the same data as ${bare(profile.url)}.`, `Email: ${profile.email}`, '');
 
   return new Response(out.join('\n').replace(/\n{3,}/g, '\n\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
